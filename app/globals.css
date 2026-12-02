@@ -1,24 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-display: var(--font-libre-baskerville), "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+  --font-roboto: var(--font-roboto), Roboto, "Roboto Fallback", sans-serif;
+  --color-primary: #195578;
+  --color-navy: #172d65;
+  --color-cta: #f68b37;
+  --color-light-blue: #eaf5fa;
+  --color-ink: #565656;
+  --color-muted: #565656;
+  --color-line: #cbd5e1;
+  --color-surface: #f8fafc;
+  --color-accent-border: #bae6fd;
+  --color-placeholder: #f2f8fb;
+  --color-placeholder-line: #9ebdce;
+  --shadow-card: 0 8px 22px rgb(23 45 101 / 0.055);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: white;
+  color: #565656;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #565656;
+  }
+}
+
+.contact-heading {
+  font-family: var(--font-roboto), Roboto, "Roboto Fallback", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: 1.44px;
+  color: #1d3e8b;
+}
+
+:where(a, button, input, select, textarea, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.site-container {
+  width: min(100% - clamp(2rem, 6vw, 6rem), 77rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--color-navy);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .entrance {
+    transform: none !important;
+  }
 }
