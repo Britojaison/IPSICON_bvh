@@ -17,8 +17,8 @@ export default function Home() {
       <main>
         <HeroSection />
         <AboutSection />
-        <SpeakersSection />
         <ProgrammeSection />
+        <SpeakersSection />
         <RegistrationSection />
         <SponsorsSection />
         <VenueSection />

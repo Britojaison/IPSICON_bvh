@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 type Field = "name" | "email" | "topic" | "message";
 type Errors = Partial<Record<Field, string>>;
 
-const control = "mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted aria-invalid:border-red-700";
+const control = "mt-1.5 h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-muted aria-invalid:border-red-700";
 const subscribeToPreview = () => () => {};
 
 export function EnquiryForm({ topics }: { topics: readonly string[] }) {
@@ -67,7 +67,7 @@ export function EnquiryForm({ topics }: { topics: readonly string[] }) {
     <>
       <div hidden={!confirmed} className="rounded-xl border border-accent-border bg-light-blue p-5">
         <CheckCircle2 className="mb-2 size-6 text-primary" aria-hidden="true" />
-        <h3 ref={confirmation} tabIndex={-1} className="font-sans text-2xl font-semibold text-[#565656]">Enquiry preview complete</h3>
+        <h3 ref={confirmation} tabIndex={-1} className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Enquiry preview complete</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">Your details passed validation. This was a local preview.</p>
         <Button type="button" variant="outline" className="mt-4" onClick={() => {
           setConfirmed(false);
@@ -76,7 +76,7 @@ export function EnquiryForm({ topics }: { topics: readonly string[] }) {
       </div>
       <form method="post" noValidate onSubmit={submit} hidden={confirmed} className="space-y-4">
         <p className="text-sm leading-relaxed text-muted">This form previews your enquiry locally. All fields are required.</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="enquiry-name" className="text-sm font-semibold text-navy">Full name</label>
             <input {...fieldState("name")} ref={firstField} type="text" autoComplete="name" maxLength={120} className={control} />
@@ -101,7 +101,7 @@ export function EnquiryForm({ topics }: { topics: readonly string[] }) {
           <textarea {...fieldState("message")} rows={4} minLength={10} maxLength={2000} className={cn(control, "min-h-28 resize-y")} />
           {errorMessage("message")}
         </div>
-        <Button type="submit" disabled={!previewReady}>Preview enquiry <ArrowRight aria-hidden="true" /></Button>
+        <Button type="submit" disabled={!previewReady} className="bg-[#F68B37] text-white hover:bg-[#F68B37]/90">Preview enquiry <ArrowRight aria-hidden="true" /></Button>
       </form>
     </>
   );

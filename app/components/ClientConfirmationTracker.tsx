@@ -21,7 +21,7 @@ export function ClientConfirmationTracker() {
             {Object.entries(clientConfirmations).map(([id, { label, status, options, defaultBehaviorNote, openDecision }]) => (
               <li key={id} className="min-w-0 rounded-xl border border-line bg-surface p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="font-sans text-xl font-semibold text-[#565656]">{label}</h3>
+                  <h3 className="font-sans text-xl font-semibold text-[#000000]">{label}</h3>
                   <span className="rounded-full bg-light-blue px-2.5 py-1 text-xs font-semibold text-primary">{statusLabels[status]}</span>
                 </div>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">

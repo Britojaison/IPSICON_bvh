@@ -41,42 +41,42 @@ export interface SponsorshipInfo {
   };
 }
 
-// TODO: Confirm package names, investments, branding entitlements and how many partners each tier can accommodate.
+// TODO: Confirm final branding entitlements and partner allocations per tier.
 const tiers: readonly SponsorshipTier[] = [
   {
     id: "platinum",
-    name: "Principal / Platinum Partner",
+    name: "Platinum",
     tagline: "Principal branding across the conference.",
-    investmentNote: "[Investment TBC]",
+    investmentNote: "₹3–5L",
     highlighted: true,
-    benefits: ["[Principal logo placement on event materials]", "[Main hall branding]", "[Exhibition allocation]"],
+    benefits: ["Principal logo placement on event materials", "Main hall branding", "Exhibition allocation & delegate passes"],
     logoSlotCount: 1,
   },
   {
     id: "gold",
-    name: "Gold Partner",
-    tagline: "Visibility across selected conference materials and spaces.",
-    investmentNote: "[Investment TBC]",
+    name: "Gold",
+    tagline: "High-visibility branding across conference spaces.",
+    investmentNote: "₹1–3L",
     highlighted: false,
-    benefits: ["[Logo placement on selected event materials]", "[On-site partner signage]", "[Delegate passes]"],
+    benefits: ["Logo placement on selected event materials", "On-site partner signage", "Complimentary delegate passes"],
     logoSlotCount: 1,
   },
   {
     id: "silver",
-    name: "Silver / Session Partner",
+    name: "Silver",
     tagline: "Recognition associated with a scientific session.",
-    investmentNote: "[Investment TBC]",
+    investmentNote: "₹50k–1L",
     highlighted: false,
-    benefits: ["[Session branding]", "[Acknowledgement in the programme]", "[Delegate passes]"],
+    benefits: ["Session branding", "Acknowledgement in the programme", "Delegate passes"],
     logoSlotCount: 2,
   },
   {
-    id: "exhibition",
-    name: "Exhibition Stall",
-    tagline: "On-site space for your team to meet delegates.",
-    investmentNote: "[Stall fee TBC]",
+    id: "bronze",
+    name: "Bronze",
+    tagline: "Exhibition & supporter recognition on-site.",
+    investmentNote: "₹25k–50k",
     highlighted: false,
-    benefits: ["[Stall footprint and setup]", "[Exhibitor passes]", "[Power and signage specifications]"],
+    benefits: ["Supporter acknowledgement", "Stall / promotional literature display", "Exhibitor pass"],
     logoSlotCount: 0,
   },
 ];

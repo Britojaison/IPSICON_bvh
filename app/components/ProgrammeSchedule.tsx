@@ -20,7 +20,7 @@ function SessionRow({ session, trackLabel }: { session: SessionItem; trackLabel:
         <span className="inline-block rounded-md bg-light-blue px-2 py-1 text-xs leading-snug font-semibold text-primary">
           {trackLabel}
         </span>
-        <h4 className="mt-2 font-sans text-xl font-semibold leading-tight text-[#565656]">{title}</h4>
+        <h4 className="mt-2 font-sans text-xl font-semibold leading-tight text-[#000000]">{title}</h4>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{hallOrFormat} · {speakers.join(" · ")}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink">{summary}</p>
       </div>
@@ -87,7 +87,7 @@ export function ProgrammeSchedule({
             <Entrance key={track} className="grid gap-4">
               {days.map(({ id, dayLabel, dateLabel, sessions, agendaPending }) => (
                 <section key={id} aria-labelledby={`programme-${id}-heading`} className="overflow-hidden rounded-xl border border-line bg-surface">
-                  <h3 id={`programme-${id}-heading`} className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3 font-sans text-lg font-semibold leading-tight text-[#565656] sm:px-5">
+                  <h3 id={`programme-${id}-heading`} className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3 font-sans text-lg font-semibold leading-tight text-[#000000] sm:px-5">
                     <CalendarDays className="size-4 shrink-0 text-primary" aria-hidden="true" />
                     {dayLabel} — {dateLabel}
                   </h3>

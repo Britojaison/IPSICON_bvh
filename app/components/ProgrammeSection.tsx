@@ -1,94 +1,86 @@
-import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import { conference } from "@/app/data/conference";
-import { conferenceBrochure, formatBrochureFee } from "@/app/data/conferenceBrochure";
-import { programmeDays, programmeTracks, scientificHall, workshops, type WorkshopItem } from "@/app/data/programme";
-import { AssetPlaceholder } from "./AssetPlaceholder";
-import { ConferenceSection } from "./ConferenceSection";
-import { ProgrammeSchedule } from "./ProgrammeSchedule";
-import { Button } from "./ui/button";
-import { Card } from "./ui/card";
+import {
+  Activity,
+  Brain,
+  Compass,
+  Cpu,
+  HeartPulse,
+  Layers,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Users,
+  Wallet,
+} from "lucide-react";
+import { conferenceBrochure } from "@/app/data/conferenceBrochure";
+import { ProgrammeDetailsTabs } from "./ProgrammeDetailsTabs";
 
-function ProgrammeVisual({ placeholderLabel, dimensions }: Pick<WorkshopItem, "placeholderLabel" | "dimensions">) {
-  const { width, height } = dimensions;
-
-  return (
-    <AssetPlaceholder
-      asset={{ label: placeholderLabel, dimensions: `${width} × ${height}` }}
-      style={{ aspectRatio: `${width} / ${height}` }}
-      className="w-full"
-      showDimensions
-    />
-  );
-}
+const subThemeIcons = [
+  HeartPulse,
+  Brain,
+  Stethoscope,
+  Sparkles,
+  Activity,
+  Users,
+  Compass,
+  Layers,
+  Cpu,
+  Scale,
+  ShieldCheck,
+  Wallet,
+] as const;
 
 export function ProgrammeSection() {
-  const { venue } = conference;
-
   return (
-    <ConferenceSection
-      id="programme"
-      title="Programme & Workshops"
-      description={`${conferenceBrochure.dates.workshops}. ${conferenceBrochure.dates.conference}.`}
-      className="bg-light-blue"
-    >
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.42fr)]">
-        <Card className="min-w-0 p-4 sm:p-6">
-          <ProgrammeSchedule programmeDays={programmeDays} programmeTracks={programmeTracks} />
-        </Card>
-        <Card className="p-4 sm:p-5">
-          <ProgrammeVisual {...scientificHall} />
-          <a href="#venue" className="mt-4 flex items-start gap-2 rounded-sm text-sm leading-relaxed text-primary hover:underline">
-            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>
-              <span className="block font-semibold">{venue.name}</span>
-              <span className="block text-muted">{venue.location}</span>
-            </span>
-          </a>
-        </Card>
-      </div>
+    <div id="programme" tabIndex={-1} className="scroll-mt-24">
+      {/* Solid Royal-Blue Split Band: Focal Theme & 12 Sub-Themes */}
+      <section aria-labelledby="themes-heading" className="bg-[#235B9E] py-14 text-white sm:py-16 lg:py-20">
+        <div className="site-container grid items-start gap-10 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-4">
+            <h2 id="themes-heading" className="font-display text-[36px] font-bold leading-[40px] text-white">
+              Focal Theme &amp; 12 Sub-Themes
+            </h2>
+            <p className="font-sans text-[16px] font-normal leading-[26px] text-blue-100">
+              &ldquo;{conferenceBrochure.focalTheme}&rdquo;
+            </p>
+            <div className="space-y-1.5 pt-2">
+              <h3 className="font-display text-[24px] font-bold leading-[32px] text-white">
+                Pre-Conference Workshops
+              </h3>
+              <p className="font-sans text-[16px] font-normal leading-[26px] text-blue-100">
+                23rd January 2027 · 2:00 PM – 5:00 PM (3 hours).
+              </p>
+            </div>
+          </div>
 
-      <section aria-labelledby="programme-workshops-heading" className="mt-10 border-t border-accent-border pt-8 sm:mt-12">
-        <h3 id="programme-workshops-heading" className="font-sans text-3xl font-semibold leading-tight text-[#565656] sm:text-4xl">
-          Pre-conference workshops
-        </h3>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {workshops.map(({ id, title, scheduleNote, facilitator, affiliation, placeholderLabel, dimensions }) => (
-            <li key={id} className="min-w-0">
-              <Card className="flex h-full flex-col overflow-hidden">
-                <div className="border-b border-line bg-surface p-4">
-                  <ProgrammeVisual placeholderLabel={placeholderLabel} dimensions={dimensions} />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="flex items-start gap-2 text-sm leading-snug font-medium text-primary">
-                    <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                    {scheduleNote}
-                  </p>
-                  <h4 className="mt-2 font-sans text-2xl font-semibold leading-tight text-[#565656]">{title}</h4>
-                  <dl className="mt-4 space-y-2 text-sm leading-relaxed text-ink">
-                    <div>
-                      <dt className="inline font-semibold text-navy">Facilitators</dt>{" "}
-                      <dd className="inline text-muted">{facilitator}</dd>
+          <div className="lg:col-span-8">
+            <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {conferenceBrochure.subThemes.map((theme, index) => {
+                const Icon = subThemeIcons[index % subThemeIcons.length];
+                return (
+                  <li key={theme} className="min-w-0">
+                    <div className="flex h-full flex-col gap-3 rounded-2xl border border-white/15 bg-white p-4 shadow-none">
+                      <span className="flex size-9 items-center justify-center rounded-lg bg-[#EAF5FA] text-[#195578]">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                      <p className="font-sans text-sm font-semibold leading-snug text-[#000000]">
+                        {theme}
+                      </p>
                     </div>
-                    <div>
-                      <dt className="font-semibold text-navy">Affiliation</dt>
-                      <dd>{affiliation}</dd>
-                    </div>
-                  </dl>
-                  <p className="mt-auto pt-4 text-sm font-semibold text-primary">
-                    Indian {formatBrochureFee(conferenceBrochure.workshops.indianFee)} · International {formatBrochureFee(conferenceBrochure.workshops.internationalFee)}
-                  </p>
-                </div>
-              </Card>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-primary">
-          {conferenceBrochure.workshops.notes.map((note) => <li key={note}>{note}</li>)}
-        </ul>
-        <Button asChild size="lg" className="mt-6">
-          <a href="#registration">Register for Workshops <ArrowRight aria-hidden="true" /></a>
-        </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </section>
-    </ConferenceSection>
+
+      {/* Tabbed Details Band: Workshops, Scientific Program PDF & Abstract Guidelines */}
+      <section id="programme-schedule" tabIndex={-1} aria-label="Workshops, Scientific Program and Abstracts" className="scroll-mt-24 border-b border-slate-200 bg-[#FFFFFF] py-16 md:py-24">
+        <div className="site-container">
+          <ProgrammeDetailsTabs />
+        </div>
+      </section>
+    </div>
   );
 }

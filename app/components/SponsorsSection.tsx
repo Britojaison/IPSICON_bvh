@@ -1,6 +1,6 @@
-import { ArrowRight, CalendarDays, Check, GraduationCap, MapPin } from "lucide-react";
-import { sponsorshipInfo, type SponsorLogoSlot } from "@/app/data/sponsors";
+import { ArrowRight, Award, Check, Handshake, Phone, Users } from "lucide-react";
 import { clientFeatures } from "@/app/data/clientConfirmations";
+import { sponsorshipInfo } from "@/app/data/sponsors";
 import { cn } from "@/app/lib/utils";
 import { AssetPlaceholder } from "./AssetPlaceholder";
 import { ConferenceSection } from "./ConferenceSection";
@@ -9,21 +9,32 @@ import { Entrance } from "./Entrance";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
-function SponsorshipVisual({ placeholderLabel, dimensions }: Pick<SponsorLogoSlot, "placeholderLabel" | "dimensions">) {
-  const { width, height } = dimensions;
+const whySponsorHighlights = [
+  {
+    title: "Targeted Healthcare Audience",
+    detail: "Connect directly with clinicians, psychiatrists, psychologists, palliative care specialists, and hospital leaders.",
+    icon: Users,
+  },
+  {
+    title: "Institutional Credibility",
+    detail: "Align your organization with Bhaktivedanta Hospital & Research Institute, IAHP, and IAPC.",
+    icon: Award,
+  },
+  {
+    title: "On-Site & Academic Engagement",
+    detail: "Showcase solutions at scientific sessions, pre-conference workshops, and exhibition areas.",
+    icon: Handshake,
+  },
+] as const;
 
-  return (
-    <AssetPlaceholder
-      asset={{ label: placeholderLabel, dimensions: `${width} × ${height}` }}
-      style={{ aspectRatio: `${width} / ${height}` }}
-      className="w-full"
-      showDimensions
-    />
-  );
-}
+const sponsorshipContacts = [
+  { name: "Mr. Achyut Sankhe (Organizing Secretary)", phone: "+91 9619470037", href: "tel:+919619470037" },
+  { name: "Dr. Aleya Sanyal (Convener)", phone: "+91 9324892918", href: "tel:+919324892918" },
+  { name: "Dr. Papiya Sanyal (Convener)", phone: "+91 9323079726", href: "tel:+919323079726" },
+] as const;
 
 export function SponsorsSection() {
-  const { event, overview, brochure, tiers, logoSlots, exhibition } = sponsorshipInfo;
+  const { overview, brochure, tiers, logoSlots, exhibition } = sponsorshipInfo;
   const formUrl = clientFeatures.sponsorshipEnquiryUrl;
   const enquiryLink = formUrl
     ? { href: formUrl, target: "_blank", rel: "noopener noreferrer" }
@@ -32,57 +43,60 @@ export function SponsorsSection() {
   return (
     <ConferenceSection
       id="sponsors"
-      title="Sponsorship & Exhibition"
+      title="Sponsorship Opportunities"
       description={overview}
-      className="border-y border-line bg-surface"
+      className="scroll-mt-24 border-y border-white/15 bg-[#235B9E] text-white"
+      headingClassName="text-white"
+      descriptionClassName="text-blue-100"
     >
-      <Card className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-accent-border bg-light-blue p-5 sm:p-6">
-        <ul className="space-y-2 text-sm leading-relaxed text-ink">
-          <li className="flex items-start gap-2.5">
-            <CalendarDays className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span className="font-semibold text-navy">{event.name} · {event.dates}</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>{event.venue}, {event.location}</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <GraduationCap className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            Academic partners: {event.academicPartners.join(" and ")}
-          </li>
+      {/* Why Sponsor IPSICON 2027? */}
+      <section aria-labelledby="why-sponsor-heading">
+        <h3 id="why-sponsor-heading" className="font-display text-[24px] font-bold leading-[32px] text-white">
+          Why Sponsor IPSICON 2027?
+        </h3>
+        <ul className="mt-4 grid gap-4 md:grid-cols-3">
+          {whySponsorHighlights.map(({ title, detail, icon: Icon }) => (
+            <li key={title} className="min-w-0">
+              <Card className="flex h-full items-start gap-3.5 border-slate-200 bg-white p-5">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF5FA] text-[#195578]">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h4 className="font-sans text-base font-semibold text-[#000000]">{title}</h4>
+                  <p className="mt-1 font-sans text-sm leading-relaxed text-[#000000]">{detail}</p>
+                </div>
+              </Card>
+            </li>
+          ))}
         </ul>
-        <div className="flex min-w-0 flex-wrap items-start gap-2.5">
-          <Button asChild size="lg" className="px-4">
-            <a {...enquiryLink}>Inquire About Sponsorship <ArrowRight aria-hidden="true" /></a>
-          </Button>
-          {!formUrl && <DocumentDownload document={brochure} statusId="sponsorship-brochure-pending" className="max-w-full px-4 text-left" />}
-        </div>
-      </Card>
+      </section>
 
+      {/* 4-Column Tier Cards */}
       <section aria-labelledby="sponsorship-tiers-heading" className="mt-9">
-        <h3 id="sponsorship-tiers-heading" className="mb-4 font-sans text-3xl font-semibold leading-tight text-[#565656]">Sponsorship packages</h3>
+        <h3 id="sponsorship-tiers-heading" className="mb-4 font-display text-[24px] font-bold leading-[32px] text-white">
+          Sponsorship Tiers
+        </h3>
         <Entrance>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {tiers.map(({ id, name, tagline, investmentNote, highlighted, benefits }) => (
               <li key={id} className="min-w-0">
-                <Card className={cn("flex h-full flex-col overflow-hidden", highlighted && "border-primary")}>
-                  <div className={cn("border-b border-line p-4 sm:p-5", highlighted ? "bg-light-blue" : "bg-surface")}>
-                    <h4 className="font-sans text-2xl font-semibold leading-tight text-[#565656]">{name}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{tagline}</p>
-                    <p className="mt-3 text-sm font-semibold text-primary">{investmentNote}</p>
+                <Card className={cn("flex h-full flex-col overflow-hidden border-[#E2E8F0]", highlighted && "border-[#235B9E]")}>
+                  <div className={cn("border-b border-[#E2E8F0] p-4 sm:p-5", highlighted ? "bg-[#EAF5FA]" : "bg-[#F8FAFC]")}>
+                    <h4 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">{name}: {investmentNote}</h4>
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#000000]">{tagline}</p>
                   </div>
                   <div className="flex flex-1 flex-col items-start p-4 sm:p-5">
-                    <ul className="mb-4 space-y-2 text-sm leading-relaxed text-muted">
+                    <ul className="mb-4 space-y-2 font-sans text-sm leading-relaxed text-[#000000]">
                       {benefits.map((benefit) => (
                         <li key={benefit} className="flex items-start gap-2">
-                          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                          <Check className="mt-0.5 size-4 shrink-0 text-[#195578]" aria-hidden="true" />
                           {benefit}
                         </li>
                       ))}
                     </ul>
                     <Button asChild variant="outline" className="mt-auto max-w-full px-3 text-left">
-                      <a {...enquiryLink} aria-label={`Discuss this package: ${name}`}>
-                        Discuss this package <ArrowRight aria-hidden="true" />
+                      <a {...enquiryLink} aria-label={`Discuss ${name} sponsorship`}>
+                        Inquire ({name}) <ArrowRight aria-hidden="true" />
                       </a>
                     </Button>
                   </div>
@@ -93,32 +107,83 @@ export function SponsorsSection() {
         </Entrance>
       </section>
 
-      <div className="mt-9 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.56fr)]">
-        <section aria-labelledby="sponsor-partners-heading">
-          <h3 id="sponsor-partners-heading" className="font-sans text-3xl font-semibold leading-tight text-[#565656]">Sponsor & partner logos</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">Partner names and logos will appear here as sponsorships are confirmed.</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {logoSlots.map(({ id, tierName, partnerNamePlaceholder, placeholderLabel, dimensions }) => (
+      {/* Additional Notes, Contact Numbers & Download Sponsorship Brochure CTA */}
+      <Card className="mt-8 border-slate-200 bg-white p-5 sm:p-6">
+        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="space-y-3">
+            <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Sponsorship Notes &amp; Direct Contacts</h3>
+            <p className="font-sans text-sm leading-relaxed text-[#000000]">
+              Custom co-sponsorships, academic session grants, and exhibition stall allocations can be tailored upon request.
+            </p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm">
+              {sponsorshipContacts.map(({ name, phone, href }) => (
+                <li key={phone} className="flex items-center gap-2">
+                  <Phone className="size-4 shrink-0 text-[#195578]" aria-hidden="true" />
+                  <span className="font-medium text-[#000000]">{name}:</span>
+                  <a href={href} className="font-semibold text-[#195578] underline underline-offset-4">{phone}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* TODO: Place finalized Sponsorship Brochure PDF under public/ and set sponsorshipInfo.brochure.path */}
+          <div className="flex flex-wrap items-start gap-3">
+            <DocumentDownload document={brochure} statusId="sponsorship-brochure-pending" className="bg-white" />
+          </div>
+        </div>
+      </Card>
+
+      <section aria-labelledby="sponsor-partners-heading" className="mt-9">
+        <h3 id="sponsor-partners-heading" className="font-display text-[24px] font-bold leading-[32px] text-white">Sponsor &amp; Partner Logos</h3>
+        <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-blue-100">Partner names and logos will appear here as sponsorships are confirmed.</p>
+        <div className="mt-5 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+          {/* TODO: Replace sponsor logo placeholders with confirmed partner logos */}
+          <ul className="grid h-full gap-4 sm:grid-cols-2 lg:col-span-8">
+            {logoSlots.map(({ id, tierName, partnerNamePlaceholder, placeholderLabel }) => (
               <li key={id} className="min-w-0">
-                <Card className="h-full p-4">
-                  <div className="mx-auto w-full max-w-60">
-                    <SponsorshipVisual placeholderLabel={placeholderLabel} dimensions={dimensions} />
-                  </div>
-                  <p className="mt-3 text-sm font-semibold text-navy">{tierName}</p>
-                  <p className="mt-1 text-sm text-muted">{partnerNamePlaceholder}</p>
+                <Card className="flex h-full flex-col border-[#E2E8F0] p-5">
+                  <AssetPlaceholder
+                    asset={{
+                      label: placeholderLabel,
+                      dimensions: "240 × 120",
+                      src: "/image/logo.jpg",
+                      alt: `${tierName} temporary logo`,
+                      width: 350,
+                      height: 350,
+                    }}
+                    className="mb-4 h-28 w-full overflow-hidden rounded-lg bg-[#F8FAFC] p-2"
+                    imageClassName="h-full w-full object-contain"
+                  />
+                  <p className="font-sans text-sm font-semibold text-[#172D65]">{tierName}</p>
+                  <p className="mt-1 font-sans text-sm text-[#000000]">{partnerNamePlaceholder}</p>
                 </Card>
               </li>
             ))}
           </ul>
-        </section>
-        <section aria-labelledby="sponsor-exhibition-heading">
-          <Card className="p-5 sm:p-6">
-            <h3 id="sponsor-exhibition-heading" className="font-sans text-2xl font-semibold leading-tight text-[#565656]">{exhibition.title}</h3>
-            <p className="mt-2 mb-4 text-sm leading-relaxed text-muted">{exhibition.description}</p>
-            <SponsorshipVisual placeholderLabel={exhibition.placeholderLabel} dimensions={exhibition.dimensions} />
-          </Card>
-        </section>
-      </div>
+          <section aria-labelledby="sponsor-exhibition-heading" className="flex flex-col lg:col-span-4">
+            <Card className="flex h-full flex-col border-[#E2E8F0] p-6 md:p-7">
+              <div>
+                <h3 id="sponsor-exhibition-heading" className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">{exhibition.title}</h3>
+                <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">{exhibition.description}</p>
+              </div>
+              {/* TODO: Replace with official exhibition layout / branding specification visual */}
+              <div className="flex flex-1 items-center justify-center pt-4">
+                <AssetPlaceholder
+                  asset={{
+                    label: exhibition.placeholderLabel,
+                    dimensions: "600 × 320",
+                    src: "/image/photo.jpg",
+                    alt: "Exhibition stall and branding temporary image",
+                    width: 720,
+                    height: 360,
+                  }}
+                  className="mx-auto min-h-[150px] w-full max-w-[340px] overflow-hidden rounded-lg"
+                  imageClassName="h-full w-full object-cover"
+                />
+              </div>
+            </Card>
+          </section>
+        </div>
+      </section>
     </ConferenceSection>
   );
 }

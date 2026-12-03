@@ -46,7 +46,7 @@ type Conference = {
     accommodation: readonly { id: string; name: string; contactHref?: HttpsUrl | `mailto:${string}` | `tel:${string}` }[];
     mapUrl: string | null;
   };
-  navigation: readonly { id: SectionId; label: string }[];
+  navigation: readonly { href: string; label: string }[];
   contactAction: { label: string; href: `#${SectionId}` };
   registration: {
     label: string;
@@ -55,7 +55,7 @@ type Conference = {
     pending: string;
   };
   brochure: DownloadDocument;
-  showMmcApproval: boolean;
+  isMmcApproved: boolean;
   showCountdown: boolean;
   mmcAnnouncement: string;
   assets: Record<"hospitalLogo" | "conferenceLogo" | "heroBanner" | "venueVisual" | "map", AssetPlaceholder>;
@@ -85,14 +85,13 @@ export const conference: Conference = {
     mapUrl: null,
   },
   navigation: [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "speakers", label: "Speakers" },
-    { id: "programme", label: "Programme" },
-    { id: "registration", label: "Registration" },
-    { id: "sponsors", label: "Sponsors" },
-    { id: "venue", label: "Venue" },
-    { id: "contact", label: "Contact" },
+    { href: "#about", label: "About" },
+    { href: "#programme", label: "Themes & Workshops" },
+    { href: "#speakers", label: "Speakers" },
+    { href: "#programme-schedule", label: "Programme" },
+    { href: "#registration", label: "Registration" },
+    { href: "#venue", label: "Venue" },
+    { href: "#contact", label: "Contact" },
   ],
   contactAction: { label: "Contact Us", href: "#contact" },
   registration: {
@@ -104,13 +103,13 @@ export const conference: Conference = {
   },
   brochure: {
     label: "Download Brochure",
-    // TODO: Place the approved PDF under public/ and add its root-relative path.
-    path: null,
+    path: "/Bouchure/Global_Conference_2027_Brochure_revised (2) (1).pdf",
     pending: "Conference brochure PDF coming soon.",
   },
-  showMmcApproval: false,
+  // TODO: Set isMmcApproved to true once official MMC approval is confirmed.
+  isMmcApproved: false,
   showCountdown: false,
-  mmcAnnouncement: "MMC approved • 4 CME points",
+  mmcAnnouncement: "The Conference is MMC approved and carries 4 CME points",
   assets: {
     // TODO: Replace these placeholders with approved client assets.
     hospitalLogo: {
@@ -122,14 +121,36 @@ export const conference: Conference = {
       height: 827,
     },
     conferenceLogo: { label: "[IPSICON 2027 Logo Placeholder]", dimensions: "480 × 180" },
-    heroBanner: { label: "[Hero Banner / Conference Visual Placeholder]", dimensions: "1200 × 540" },
-    venueVisual: { label: "[Venue / Campus Visual Placeholder]", dimensions: "960 × 640" },
+    // TODO: Replace temporary banner.jpg with final approved hero banner.
+    heroBanner: {
+      label: "IPSICON 2027 Hero Banner",
+      dimensions: "935 × 360",
+      src: "/image/banner.jpg",
+      alt: "IPSICON 2027 temporary hero banner",
+      width: 935,
+      height: 360,
+    },
+    venueVisual: {
+      label: "Venue / Campus Visual",
+      dimensions: "720 × 360",
+      src: "/image/photo.jpg",
+      alt: "Temporary venue placeholder photo",
+      width: 720,
+      height: 360,
+    },
     map: { label: "[Venue Map Placeholder]", dimensions: "720 × 420" },
   },
-  // TODO: Replace the academic partner logo placeholders with approved client assets.
+  // TODO: Replace temporary logo.jpg with approved academic partner logos.
   partners: conferenceBrochure.partners.map((partner) => ({
     ...partner,
-    logo: { label: `[${partner.acronym} Logo Placeholder]`, dimensions: "240 × 160" },
+    logo: {
+      label: `${partner.acronym} Logo`,
+      dimensions: "350 × 350",
+      src: "/image/logo.jpg",
+      alt: `${partner.name} (${partner.acronym}) temporary logo`,
+      width: 350,
+      height: 350,
+    },
   })),
 };
 

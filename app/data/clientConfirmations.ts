@@ -32,10 +32,13 @@ export const clientConfirmations: ClientConfirmationConfig = {
   registration: {
     label: "Registration mechanism",
     options: ["External registration portal", "Custom registration form"],
-    status: "pending-confirmation",
-    defaultBehaviorNote: "Register Now points to the registration section until the external portal is approved.",
-    // TODO: Confirm the mechanism and supply the approved HTTPS registration URL if external.
-    openDecision: "Choose the registration mechanism and confirm who owns the registration workflow.",
+    status: "confirmed-external",
+    approved: {
+      portalUrl:
+        "https://forms.cloud.microsoft/pages/responsepage.aspx?id=AUILBLq_PU6TKzMv0OLt8PJKMrykvghKmPNAt6C8zjBUOEdUUjVJSE5KU0tKT1BUUk9LRjNYNlpLTy4u&origin=QRCode&route=shorturl",
+    },
+    defaultBehaviorNote: "Register Now opens the official Microsoft Forms registration portal.",
+    openDecision: "External Microsoft Forms registration portal confirmed.",
   },
   payment: {
     label: "Payment",

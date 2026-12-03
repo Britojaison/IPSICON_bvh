@@ -5,17 +5,20 @@
   --font-display: var(--font-libre-baskerville), "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
   --font-roboto: var(--font-roboto), Roboto, "Roboto Fallback", sans-serif;
   --color-primary: #195578;
-  --color-navy: #172d65;
-  --color-cta: #f68b37;
-  --color-light-blue: #eaf5fa;
-  --color-ink: #565656;
-  --color-muted: #565656;
-  --color-line: #cbd5e1;
-  --color-surface: #f8fafc;
+  --color-navy: #172D65;
+  --color-royal: #235B9E;
+  --color-cream: #FDF6EC;
+  --color-footer: #EBF4FA;
+  --color-cta: #F68B37;
+  --color-light-blue: #EAF5FA;
+  --color-ink: #000000;
+  --color-muted: #000000;
+  --color-line: #E2E8F0;
+  --color-surface: #F8FAFC;
   --color-accent-border: #bae6fd;
   --color-placeholder: #f2f8fb;
   --color-placeholder-line: #9ebdce;
-  --shadow-card: 0 8px 22px rgb(23 45 101 / 0.055);
+  --shadow-card: none;
 }
 
 html {
@@ -25,19 +28,32 @@ html {
 
 body {
   background: white;
-  color: #565656;
+  color: #000000;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
 }
 
 @layer base {
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-libre-baskerville), "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 40px;
+    color: #2664a8;
+  }
+
   h3,
   h4,
   h5,
   h6 {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: #565656;
+    font-family: var(--font-libre-baskerville), "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: #2664a8;
   }
 }
 
@@ -58,6 +74,15 @@ body {
 .site-container {
   width: min(100% - clamp(2rem, 6vw, 6rem), 77rem);
   margin-inline: auto;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .skip-link {

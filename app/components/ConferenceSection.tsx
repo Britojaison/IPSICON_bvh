@@ -9,6 +9,7 @@ export function ConferenceSection({
   children,
   className,
   headingClassName,
+  descriptionClassName,
 }: {
   id: SectionId;
   title: string;
@@ -16,15 +17,16 @@ export function ConferenceSection({
   children: ReactNode;
   className?: string;
   headingClassName?: string;
+  descriptionClassName?: string;
 }) {
   return (
     <section id={id} tabIndex={-1} aria-labelledby={`${id}-heading`} className={cn("scroll-mt-24 py-12 sm:py-16 lg:py-20", className)}>
       <div className="site-container">
         <header className="mb-6 sm:mb-8">
-          <h2 id={`${id}-heading`} className={cn("font-sans text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight text-[#565656]", headingClassName)}>
+          <h2 id={`${id}-heading`} className={cn("font-display text-[36px] font-bold leading-[40px] text-[#2664a8]", headingClassName)}>
             {title}
           </h2>
-          {description && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{description}</p>}
+          {description && <p className={cn("mt-3 max-w-3xl font-sans text-[16px] font-normal leading-[26px] text-[#000000]", descriptionClassName)}>{description}</p>}
         </header>
         {children}
       </div>

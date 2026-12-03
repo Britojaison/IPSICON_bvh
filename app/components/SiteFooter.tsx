@@ -1,57 +1,86 @@
-import { CalendarDays } from "lucide-react";
-import { footerColumns, footerInfo, secretariat, secretariatChannels } from "@/app/data/contactFooter";
+import { footerInfo, secretariat, secretariatChannels } from "@/app/data/contactFooter";
 import { AssetPlaceholder } from "./AssetPlaceholder";
 
+const quickLinks = [
+  { label: "About IPSICON", href: "#about" },
+  { label: "12 Sub-Themes", href: "#programme" },
+  { label: "Pre-Conference Workshops", href: "#programme-schedule" },
+  { label: "Abstract Guidelines", href: "#programme-schedule" },
+] as const;
+
+const delegateLinks = [
+  { label: "Registration Fees", href: "#registration" },
+  { label: "Bank & QR Details", href: "#registration" },
+  { label: "Accommodation (TODO)", href: "#venue" },
+  { label: "Sponsorship (TODO)", href: "#sponsors" },
+] as const;
+
 export function SiteFooter() {
-  const { dates, title, logo, academicPartners, copyright, disclaimer } = footerInfo;
+  const { title, logo } = footerInfo;
 
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="site-container grid gap-8 py-9 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.95fr] lg:py-12">
+    <footer className="border-t border-white/15 bg-[#235B9E] text-white">
+      <div className="site-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:py-12">
+        {/* Col 1: Hospital Logo + Full Address */}
         <div>
-          <AssetPlaceholder asset={logo} className="w-full max-w-64 justify-start" />
-          <p className="mt-3 font-display text-3xl text-navy">{title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted">Hosted by {secretariat.organisation}.</p>
-          <p className="mt-3 flex items-center gap-2 text-sm font-medium text-muted">
-            <CalendarDays className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            {dates}
+          <AssetPlaceholder asset={logo} className="w-full max-w-64 justify-start rounded-lg bg-white/95 p-2" />
+          <p className="mt-3 font-display text-2xl text-white">{title}</p>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-blue-100">
+            {secretariat.venueAddress}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">Academic partners: {academicPartners.join(" and ")}</p>
         </div>
-        <nav aria-label="Footer navigation">
-          <h2 className="font-sans text-xl font-semibold text-[#565656]">{footerColumns.quickLinks.heading}</h2>
-          <ul className="mt-2 grid grid-cols-2 gap-x-3 text-sm">
-            {footerColumns.quickLinks.links.map(({ href, label }) => (
-              <li key={href}><a href={href} className="inline-flex min-h-10 items-center rounded-sm text-muted hover:text-primary hover:underline">{label}</a></li>
+
+        {/* Col 2: Conference Quick Links */}
+        <nav aria-label="Conference quick links">
+          <h2 className="font-display text-[24px] font-bold leading-[32px] text-white">Conference Quick Links</h2>
+          <ul className="mt-3 space-y-2 font-sans text-sm">
+            {quickLinks.map(({ href, label }) => (
+              <li key={label}>
+                <a href={href} className="inline-flex min-h-8 items-center rounded-sm text-blue-100 hover:text-white hover:underline">
+                  {label}
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
-        <div>
-          <h2 className="font-sans text-xl font-semibold text-[#565656]">{footerColumns.contact.heading}</h2>
-          <address className="mt-3 space-y-2 text-sm leading-relaxed text-muted not-italic">
-            <p>{secretariat.venueAddress}</p>
-            <dl className="space-y-2">
-              {secretariatChannels.map(({ id, label, text, href }) => (
-                <div key={id}>
-                  <dt className="font-semibold text-navy">{label}</dt>
-                  <dd className="wrap-anywhere">
-                    <a href={href} className="rounded-sm text-primary underline underline-offset-4">{text}</a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </address>
-          <ul className="mt-3 space-y-1 text-sm">
-            {footerColumns.contact.links.map(({ href, label }) => (
-              <li key={href}><a href={href} className="inline-flex min-h-9 items-center rounded-sm font-medium text-primary underline underline-offset-4">{label}</a></li>
+
+        {/* Col 3: Delegate Info */}
+        <nav aria-label="Delegate information">
+          <h2 className="font-display text-[24px] font-bold leading-[32px] text-white">Delegate Info</h2>
+          <ul className="mt-3 space-y-2 font-sans text-sm">
+            {delegateLinks.map(({ href, label }) => (
+              <li key={label}>
+                <a href={href} className="inline-flex min-h-8 items-center rounded-sm text-blue-100 hover:text-white hover:underline">
+                  {label}
+                </a>
+              </li>
             ))}
           </ul>
+        </nav>
+
+        {/* Col 4: Contact Us */}
+        <div>
+          <h2 className="font-display text-[24px] font-bold leading-[32px] text-white">Contact Us</h2>
+          <dl className="mt-3 space-y-2.5 font-sans text-sm">
+            {secretariatChannels.map(({ id, label, text, href }) => (
+              <div key={id}>
+                <dt className="font-semibold text-white">{label}</dt>
+                <dd className="wrap-anywhere">
+                  <a href={href} className="rounded-sm text-blue-100 underline underline-offset-4 hover:text-white">
+                    {text}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
-      <div className="border-t border-line bg-white/60">
-        <div className="site-container flex flex-wrap justify-between gap-x-6 gap-y-2 py-4 text-sm leading-relaxed text-muted">
-          <p>{copyright}</p>
-          <p>{disclaimer}</p>
+
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-white/15 bg-[#172D65]/60">
+        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 font-sans text-xs leading-relaxed text-blue-100 sm:text-sm">
+          <p>Privacy Policy | Cancellation / Refund Policy | Terms &amp; Conditions — IPSICON 2027</p>
+          <p>Hosted by {secretariat.organisation}</p>
         </div>
       </div>
     </footer>

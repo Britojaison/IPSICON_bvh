@@ -22,7 +22,7 @@ export function DocumentDownload({
   }
 
   return (
-    <div className="grid justify-items-start gap-2">
+    <div className="flex flex-col items-start gap-1.5">
       <Button type="button" disabled size="lg" variant="outline" className={className} aria-describedby={statusId}>
         {document.label} <Download aria-hidden="true" />
       </Button>

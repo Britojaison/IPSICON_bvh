@@ -46,11 +46,11 @@ export const aboutContent: AboutContent = {
   },
 };
 
-const portraitDimensions = { width: 240, height: 240 };
+const portraitDimensions = { width: 200, height: 200 };
 const placeholderLabels: Record<ProfileCategory, string> = {
-  committee: "[Organising Committee Photo Placeholder]",
-  international: "[International Speaker Portrait Placeholder]",
-  national: "[National Speaker Portrait Placeholder]",
+  committee: "[Speaker Portrait Placeholder]",
+  international: "[Speaker Portrait Placeholder]",
+  national: "[Speaker Portrait Placeholder]",
 };
 
 // TODO: Replace portrait placeholders with client-approved images.

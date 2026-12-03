@@ -41,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar
           title={conference.title}
           hospitalLogo={conference.assets.hospitalLogo}
-          navigation={conference.navigation}
           registration={{ label: conference.registration.label, url: conference.registration.url }}
         />
         {children}

@@ -1,4 +1,4 @@
-import { profileMembers, profileTabs } from "@/app/data/aboutSpeakers";
+import { profileMembers, profileTabs } from "@/app/data/aboutAndSpeakers";
 import { ConferenceSection } from "./ConferenceSection";
 import { SpeakerProfiles } from "./SpeakerProfiles";
 
@@ -7,7 +7,8 @@ export function SpeakersSection() {
     <ConferenceSection
       id="speakers"
       title="Speakers & Organizing Committee"
-      description="Meet the organizing committee and distinguished international and national speakers listed in the conference brochure."
+      className="scroll-mt-24 bg-[#235B9E] text-white"
+      headingClassName="text-white"
     >
       <SpeakerProfiles profileMembers={profileMembers} profileTabs={profileTabs} />
     </ConferenceSection>

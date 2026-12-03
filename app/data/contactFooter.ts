@@ -1,4 +1,4 @@
-import { conference, type SectionId } from "./conference";
+import { conference } from "./conference";
 import { conferenceBrochure } from "./conferenceBrochure";
 
 type VisualDimensions = { width: number; height: number };
@@ -24,7 +24,7 @@ export interface GalleryItem {
 
 export interface FooterColumn {
   heading: string;
-  links: readonly { label: string; href: `#${SectionId}` }[];
+  links: readonly { label: string; href: string }[];
 }
 
 export const secretariat: SecretariatContact = {
@@ -101,7 +101,7 @@ export const videoGalleryItems: readonly GalleryItem[] = [
 export const footerColumns = {
   quickLinks: {
     heading: "Quick links",
-    links: conference.navigation.map(({ id, label }) => ({ label, href: `#${id}` })),
+    links: conference.navigation,
   },
   contact: {
     heading: "Conference contact",
