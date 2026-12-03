@@ -99,7 +99,7 @@ export function ProgrammeDetailsTabs() {
 
         if (tabId === "scientific-program") {
           return (
-            <div className="flex flex-wrap items-center justify-between gap-6 border-t border-[#E2E8F0] pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
               <div className="max-w-2xl space-y-2">
                 <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
                   Scientific Program (23–24 January 2027)
