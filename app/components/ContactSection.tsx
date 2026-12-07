@@ -1,34 +1,16 @@
-import { ArrowRight, Mail, MapPin, Phone, UserCheck } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { conference } from "@/app/data/conference";
-import { enquiryTopics, galleryItems, secretariat, videoGalleryItems, type GalleryItem } from "@/app/data/contactFooter";
+import { galleryItems, secretariat, videoGalleryItems, type GalleryItem } from "@/app/data/contactFooter";
 import { cn } from "@/app/lib/utils";
 import { AssetPlaceholder } from "./AssetPlaceholder";
 import { EnquiryForm } from "./EnquiryForm";
 import { Entrance } from "./Entrance";
-import { Card } from "./ui/card";
 
-const directContacts = [
-  {
-    id: "achyut-sankhe",
-    name: "Mr. Achyut Sankhe",
-    role: "Organizing Secretary",
-    phone: "+91 9619470037",
-    href: "tel:+919619470037",
-  },
-  {
-    id: "aleya-sanyal",
-    name: "Dr. Aleya Sanyal",
-    role: "Convener",
-    phone: "+91 9324892918",
-    href: "tel:+919324892918",
-  },
-  {
-    id: "papiya-sanyal",
-    name: "Dr. Papiya Sanyal",
-    role: "Convener",
-    phone: "+91 9323079726",
-    href: "tel:+919323079726",
-  },
+const conferenceGuidance = [
+  "Reach out for assistance with individual or institutional conference registration and fee slab queries.",
+  "Get information on the Pre-Conference Workshops scheduled for 23 January 2027 (2:00 PM – 5:00 PM).",
+  "Connect with the Scientific Committee regarding abstract and oral paper submissions (deadline: 15 December 2026).",
+  "Coordinate group delegations, exhibition stalls, or sponsorship enquiries directly with the Secretariat.",
 ] as const;
 
 function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; className?: string }) {
@@ -36,21 +18,17 @@ function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; clas
     <ul className={cn("grid gap-4 sm:grid-cols-2", className)}>
       {items.map(({ id, captionPlaceholder, categoryTag, placeholderLabel, dimensions: { width, height } }) => (
         <li key={id} className="min-w-0">
-          <figure className="h-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-            <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] p-3">
+          <figure className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-none">
+            <div className="border-b border-slate-200 bg-[#F8FAFC] p-3">
               {/* TODO: Replace with approved post-event gallery media */}
               <AssetPlaceholder
                 asset={{
                   label: placeholderLabel,
                   dimensions: `${width} × ${height}`,
-                  src: "/image/photo.jpg",
-                  alt: `${categoryTag} temporary gallery media`,
-                  width: 720,
-                  height: 360,
                 }}
                 style={{ aspectRatio: `${width} / ${height}` }}
-                className="w-full overflow-hidden rounded-lg"
-                imageClassName="h-full w-full object-cover"
+                className="w-full"
+                showDimensions
               />
             </div>
             <figcaption className="p-4">
@@ -79,92 +57,63 @@ export function ContactSection() {
           </h2>
         </header>
 
-        {/* Top Row: 2 Equal Cards */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-          {/* Left Card: Conference Secretariat & Venue */}
-          <Card className="flex h-full min-w-0 flex-col justify-between border-[#E2E8F0] bg-white p-6 md:p-7">
-            <div className="space-y-3">
-              <p className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-                <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-                Venue &amp; Secretariat
-              </p>
+        {/* Two-Column Contact Us Layout */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left Column: Warm Contact Box + Guidance Bullet Points */}
+          <div className="lg:col-span-6">
+            {/* Top Block: Secretariat & Organizing Committee Card */}
+            {/* TODO: Replace or update with any additional client-supplied secretariat desk details */}
+            <div className="rounded-2xl border border-slate-200 bg-[#FAF4ED] p-6 shadow-none md:p-7">
               <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-                Conference Secretariat &amp; Venue
+                Contact — IPSICON 2027 Secretariat &amp; Organizing Committee
               </h3>
-              <p className="font-sans text-[16px] font-semibold leading-[26px] text-[#000000]">
-                {secretariat.organisation}
-              </p>
-              <address className="font-sans text-[16px] font-normal leading-[26px] text-[#000000] not-italic">
-                {conference.venue.street}, {conference.venue.location}
-              </address>
-            </div>
-            <div className="mt-6 border-t border-[#E2E8F0] pt-4">
-              <a
-                href={conference.venue.mapUrl ?? "#venue"}
-                target={conference.venue.mapUrl ? "_blank" : undefined}
-                rel={conference.venue.mapUrl ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#195578] underline underline-offset-4"
-              >
-                View Venue &amp; Directions <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </a>
-            </div>
-          </Card>
-
-          {/* Right Card: Organizing Committee Contacts */}
-          <Card className="flex h-full min-w-0 flex-col border-[#E2E8F0] bg-white p-6 md:p-7">
-            <p className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-              <UserCheck className="size-3.5 shrink-0" aria-hidden="true" />
-              Direct Contacts
-            </p>
-            <h3 className="mt-2 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-              Organizing Committee Contacts
-            </h3>
-            <ul className="mt-4 divide-y divide-[#E2E8F0]">
-              {directContacts.map(({ id, name, role, phone, href }) => (
-                <li key={id} className="min-w-0 py-3.5 first:pt-0 last:pb-0">
-                  <p className="font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-                    {role}
-                  </p>
-                  <p className="mt-0.5 font-sans text-[16px] font-semibold leading-[26px] text-[#000000]">
-                    {name}
-                  </p>
+              <ul className="mt-4 list-disc space-y-2.5 pl-5 font-sans text-[16px] font-normal leading-[26px] text-[#000000] marker:text-[#195578]">
+                <li>
+                  <strong className="font-semibold text-[#172D65]">Organizing Secretary:</strong> Mr. Achyut Sankhe (
+                  <a href="tel:+919619470037" className="text-[#195578] underline underline-offset-4">+91 9619470037</a>)
+                </li>
+                <li>
+                  <strong className="font-semibold text-[#172D65]">Conveners:</strong> Dr. Aleya Sanyal (
+                  <a href="tel:+919324892918" className="text-[#195578] underline underline-offset-4">+91 9324892918</a>), Dr. Papiya Sanyal (
+                  <a href="tel:+919323079726" className="text-[#195578] underline underline-offset-4">+91 9323079726</a>)
+                </li>
+                <li>
+                  <strong className="font-semibold text-[#172D65]">Enquiry Email:</strong>{" "}
                   <a
-                    href={href}
-                    className="mt-1 inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#195578] underline underline-offset-4"
+                    href="mailto:ipsicon.conference@bhaktivedantahospital.com"
+                    className="break-all text-[#195578] underline underline-offset-4 sm:break-normal"
                   >
-                    <Phone className="size-4 shrink-0" aria-hidden="true" />
-                    {phone}
+                    ipsicon.conference@bhaktivedantahospital.com
                   </a>
+                </li>
+                <li>
+                  <strong className="font-semibold text-[#172D65]">Venue:</strong> {secretariat.organisation}, {conference.venue.street}, {conference.venue.location}
+                </li>
+              </ul>
+            </div>
+
+            {/* Bottom Block: Guidance Bullet Points */}
+            <ul className="mt-6 space-y-3 border-t border-slate-200 pt-6">
+              {conferenceGuidance.map((item) => (
+                <li key={item} className="flex items-start gap-3 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
+                  <CheckCircle2 className="mt-1 size-5 shrink-0 text-[#195578]" aria-hidden="true" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
-          </Card>
+          </div>
+
+          {/* Right Column: Enquiry Form Card */}
+          <div className="rounded-2xl border border-slate-200 bg-[#EEF2F7] p-6 shadow-none md:p-8 lg:col-span-6">
+            <h3 className="mb-5 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
+              Send an Enquiry
+            </h3>
+            <EnquiryForm />
+          </div>
         </div>
 
-        {/* Bottom Block: Centered Official Email & Enquiries Card */}
-        <Card className="mx-auto mt-8 w-full max-w-3xl min-w-0 border-[#E2E8F0] bg-white p-6 md:p-8">
-          <div className="border-b border-[#E2E8F0] pb-4">
-            <p className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-              <Mail className="size-3.5 shrink-0" aria-hidden="true" />
-              Official Email &amp; Enquiries
-            </p>
-            <h3 className="mt-2 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-              Official Email &amp; Enquiries
-            </h3>
-            <a
-              href="mailto:ipsicon.conference@bhaktivedantahospital.com"
-              className="mt-2 inline-block min-w-0 font-sans text-sm font-semibold leading-snug break-all text-[#195578] underline underline-offset-4 sm:break-normal"
-            >
-              ipsicon.conference@bhaktivedantahospital.com
-            </a>
-          </div>
-          <div className="mt-5">
-            <EnquiryForm topics={enquiryTopics} />
-          </div>
-        </Card>
-
         {/* Post-Event Gallery Strip (TODO: activate with approved photos/videos after January 23-24, 2027) */}
-        <section aria-labelledby="gallery-heading" className="mt-12 border-t border-[#E2E8F0] pt-8">
+        <section aria-labelledby="gallery-heading" className="mt-14 border-t border-slate-200 pt-10">
           <div className="mb-4">
             <h3 id="gallery-heading" className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
               Post-Event Gallery (January 23–24, 2027)

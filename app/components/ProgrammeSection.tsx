@@ -36,21 +36,13 @@ export function ProgrammeSection() {
       {/* Solid Royal-Blue Split Band: Focal Theme & 12 Sub-Themes */}
       <section aria-labelledby="themes-heading" className="bg-[#235B9E] py-14 text-white sm:py-16 lg:py-20">
         <div className="site-container grid items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-4">
+          <div className="space-y-4 lg:col-span-4">
             <h2 id="themes-heading" className="font-display text-[36px] font-bold leading-[40px] text-white">
               Focal Theme &amp; 12 Sub-Themes
             </h2>
             <p className="font-sans text-[16px] font-normal leading-[26px] text-blue-100">
               &ldquo;{conferenceBrochure.focalTheme}&rdquo;
             </p>
-            <div className="space-y-1.5 pt-2">
-              <h3 className="font-display text-[24px] font-bold leading-[32px] text-white">
-                Pre-Conference Workshops
-              </h3>
-              <p className="font-sans text-[16px] font-normal leading-[26px] text-blue-100">
-                23rd January 2027 · 2:00 PM – 5:00 PM (3 hours).
-              </p>
-            </div>
           </div>
 
           <div className="lg:col-span-8">
@@ -63,7 +55,7 @@ export function ProgrammeSection() {
                       <span className="flex size-9 items-center justify-center rounded-lg bg-[#EAF5FA] text-[#195578]">
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
-                      <p className="font-sans text-sm font-semibold leading-snug text-[#000000]">
+                      <p className="font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
                         {theme}
                       </p>
                     </div>

@@ -20,7 +20,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-white/15 bg-[#235B9E] text-white">
-      <div className="site-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:py-12">
+      <div className="site-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_0.85fr_1.15fr] lg:py-12">
         {/* Col 1: Hospital Logo + Full Address */}
         <div>
           <AssetPlaceholder asset={logo} className="w-full max-w-64 justify-start rounded-lg bg-white/95 p-2" />
@@ -59,19 +59,33 @@ export function SiteFooter() {
         </nav>
 
         {/* Col 4: Contact Us */}
-        <div>
+        <div className="min-w-0">
           <h2 className="font-display text-[24px] font-bold leading-[32px] text-white">Contact Us</h2>
           <dl className="mt-3 space-y-2.5 font-sans text-sm">
-            {secretariatChannels.map(({ id, label, text, href }) => (
-              <div key={id}>
-                <dt className="font-semibold text-white">{label}</dt>
-                <dd className="wrap-anywhere">
-                  <a href={href} className="rounded-sm text-blue-100 underline underline-offset-4 hover:text-white">
-                    {text}
-                  </a>
-                </dd>
-              </div>
-            ))}
+            {secretariatChannels.map(({ id, label, text, href }) => {
+              const emailParts = id === "email" ? text.split("@") : null;
+
+              return (
+                <div key={id} className="min-w-0">
+                  <dt className="font-semibold text-white">{label}</dt>
+                  <dd className="mt-0.5 min-w-0">
+                    <a
+                      href={href}
+                      className="inline-block max-w-full rounded-sm break-words text-[13px] text-blue-100 underline underline-offset-4 hover:text-white sm:text-sm"
+                    >
+                      {emailParts ? (
+                        <>
+                          {emailParts[0]}@<wbr />
+                          {emailParts[1]}
+                        </>
+                      ) : (
+                        text
+                      )}
+                    </a>
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </div>
