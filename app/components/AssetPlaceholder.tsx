@@ -39,7 +39,7 @@ export function AssetPlaceholder({
   return (
     <div
       role="img"
-      aria-label={`${asset.label} — ${asset.dimensions} pixels`}
+      aria-label={`${asset.label} (${asset.dimensions} pixels)`}
       style={style}
       className={cn("flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-placeholder-line bg-placeholder px-3 py-3 text-center text-xs leading-snug font-medium text-primary", className)}
     >

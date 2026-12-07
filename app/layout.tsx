@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Libre_Baskerville, Roboto } from "next/font/google";
 import { Navbar } from "./components/Navbar";
 import { conference } from "./data/conference";
-import { conferenceBrochure } from "./data/conferenceBrochure";
 import "./globals.css";
 
 const libreBaskerville = Libre_Baskerville({
@@ -16,7 +15,7 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-const title = conferenceBrochure.title;
+const title = conference.title;
 const description = `${conference.title} explores psychosocial and spiritual interventions in healthcare on ${conference.dates.label} at ${conference.venue.name}, ${conference.venue.location}.`;
 const siteUrl = conference.siteUrl ?? undefined;
 

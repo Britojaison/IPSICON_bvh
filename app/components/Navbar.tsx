@@ -14,10 +14,10 @@ export function Navbar({
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
-      <a className="skip-link" href="#home">Skip to content</a>
+      <a className="skip-link" href="#ipsicon-2027">Skip to content</a>
 
       <div className="site-container flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
-        <a href="#home" aria-label={`${title} home`} className="flex shrink-0 items-center rounded-lg">
+        <a href="#ipsicon-2027" aria-label={`${title}`} className="flex shrink-0 items-center rounded-lg">
           <AssetPlaceholder asset={hospitalLogo} className="shrink-0" imageClassName="h-9 w-auto sm:h-10" priority />
         </a>
 

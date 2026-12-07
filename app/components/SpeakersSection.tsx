@@ -7,8 +7,7 @@ export function SpeakersSection() {
     <ConferenceSection
       id="speakers"
       title="Speakers & Organizing Committee"
-      className="scroll-mt-24 bg-[#235B9E] text-white"
-      headingClassName="text-white"
+      className="scroll-mt-24 bg-[#FFFFFF]"
     >
       <SpeakerProfiles profileMembers={profileMembers} profileTabs={profileTabs} />
     </ConferenceSection>

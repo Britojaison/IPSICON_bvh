@@ -1,12 +1,10 @@
-import { ArrowRight, Award, Check, Handshake, Phone, Users } from "lucide-react";
-import { clientFeatures } from "@/app/data/clientConfirmations";
+import { Award, Check, Handshake, Phone, Users } from "lucide-react";
 import { sponsorshipInfo } from "@/app/data/sponsors";
 import { cn } from "@/app/lib/utils";
 import { AssetPlaceholder } from "./AssetPlaceholder";
 import { ConferenceSection } from "./ConferenceSection";
 import { DocumentDownload } from "./DocumentDownload";
 import { Entrance } from "./Entrance";
-import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
 const whySponsorHighlights = [
@@ -33,25 +31,42 @@ const sponsorshipContacts = [
   { name: "Dr. Papiya Sanyal (Convener)", phone: "+91 9323079726", href: "tel:+919323079726" },
 ] as const;
 
+const tierVisuals: Record<string, { eyebrow: string; eyebrowClass: string; cardClass: string }> = {
+  platinum: {
+    eyebrow: "PRINCIPAL PARTNER",
+    eyebrowClass: "text-[#1d3e8b]",
+    cardClass: "bg-[#FAF4ED] border border-[#f58634]/30 border-t-4 border-t-[#2664a8]",
+  },
+  gold: {
+    eyebrow: "LEAD PARTNER",
+    eyebrowClass: "text-[#2664a8]",
+    cardClass: "bg-[#EEF2F7] border border-slate-200/90 border-t-4 border-t-[#2664a8]",
+  },
+  silver: {
+    eyebrow: "SESSION PARTNER",
+    eyebrowClass: "text-[#2664a8]",
+    cardClass: "bg-[#EEF2F7] border border-slate-200/90 border-t-4 border-t-[#2664a8]",
+  },
+  bronze: {
+    eyebrow: "SUPPORTER",
+    eyebrowClass: "text-slate-600",
+    cardClass: "bg-[#EEF2F7] border border-slate-200/90 border-t-4 border-t-[#2664a8]",
+  },
+};
+
 export function SponsorsSection() {
   const { overview, brochure, tiers, logoSlots, exhibition } = sponsorshipInfo;
-  const formUrl = clientFeatures.sponsorshipEnquiryUrl;
-  const enquiryLink = formUrl
-    ? { href: formUrl, target: "_blank", rel: "noopener noreferrer" }
-    : { href: "#contact" };
 
   return (
     <ConferenceSection
       id="sponsors"
       title="Sponsorship Opportunities"
       description={overview}
-      className="scroll-mt-24 border-y border-white/15 bg-[#235B9E] text-white"
-      headingClassName="text-white"
-      descriptionClassName="text-blue-100"
+      className="scroll-mt-24 border-y border-slate-200 bg-[#FFFFFF]"
     >
       {/* Why Sponsor IPSICON 2027? */}
       <section aria-labelledby="why-sponsor-heading">
-        <h3 id="why-sponsor-heading" className="font-display text-[24px] font-bold leading-[32px] text-white">
+        <h3 id="why-sponsor-heading" className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
           Why Sponsor IPSICON 2027?
         </h3>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
@@ -72,37 +87,47 @@ export function SponsorsSection() {
       </section>
 
       {/* 4-Column Tier Cards */}
-      <section aria-labelledby="sponsorship-tiers-heading" className="mt-9">
-        <h3 id="sponsorship-tiers-heading" className="mb-4 font-display text-[24px] font-bold leading-[32px] text-white">
+      <section aria-labelledby="sponsorship-tiers-heading" className="mt-12">
+        <h3 id="sponsorship-tiers-heading" className="mb-4 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
           Sponsorship Tiers
         </h3>
         <Entrance>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {tiers.map(({ id, name, tagline, investmentNote, highlighted, benefits }) => (
-              <li key={id} className="min-w-0">
-                <Card className={cn("flex h-full flex-col overflow-hidden border-[#E2E8F0]", highlighted && "border-[#235B9E]")}>
-                  <div className={cn("border-b border-[#E2E8F0] p-4 sm:p-5", highlighted ? "bg-[#EAF5FA]" : "bg-[#F8FAFC]")}>
-                    <h4 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">{name}: {investmentNote}</h4>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#000000]">{tagline}</p>
-                  </div>
-                  <div className="flex flex-1 flex-col items-start p-4 sm:p-5">
-                    <ul className="mb-4 space-y-2 font-sans text-sm leading-relaxed text-[#000000]">
-                      {benefits.map((benefit) => (
-                        <li key={benefit} className="flex items-start gap-2">
-                          <Check className="mt-0.5 size-4 shrink-0 text-[#195578]" aria-hidden="true" />
-                          {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                    <Button asChild variant="outline" className="mt-auto max-w-full px-3 text-left">
-                      <a {...enquiryLink} aria-label={`Discuss ${name} sponsorship`}>
-                        Inquire ({name}) <ArrowRight aria-hidden="true" />
-                      </a>
-                    </Button>
-                  </div>
-                </Card>
-              </li>
-            ))}
+          <ul className="grid grid-cols-1 gap-6 auto-rows-fr sm:grid-cols-2 lg:grid-cols-4">
+            {tiers.map(({ id, name, tagline, investmentNote, benefits }) => {
+              const visual = tierVisuals[id] ?? tierVisuals.bronze;
+              return (
+                <li key={id} className="min-w-0">
+                  <Card
+                    className={cn(
+                      "flex h-full flex-col rounded-2xl p-7 shadow-none",
+                      visual.cardClass,
+                    )}
+                  >
+                    <div>
+                      <p className={cn("font-sans text-[11px] font-semibold tracking-[0.12em] uppercase", visual.eyebrowClass)}>
+                        {visual.eyebrow}
+                      </p>
+                      <h4 className="mt-1.5 font-display text-[26px] font-bold leading-tight text-[#2664a8]">
+                        {name}
+                      </h4>
+                      <p className="mt-1 font-sans text-lg font-bold tabular-nums text-[#1d3e8b]">
+                        {investmentNote}
+                      </p>
+                      <p className="mt-3 font-sans text-[15px] leading-6 text-slate-700">{tagline}</p>
+                      <div className="my-5 border-t border-slate-300/60" aria-hidden="true" />
+                      <ul className="space-y-3 font-sans text-[15px] leading-6 text-[#000000]">
+                        {benefits.map((benefit) => (
+                          <li key={benefit} className="flex items-start gap-2.5">
+                            <Check className="mt-1 h-4 w-4 shrink-0 text-[#1d3e8b]" aria-hidden="true" />
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Card>
+                </li>
+              );
+            })}
           </ul>
         </Entrance>
       </section>
@@ -132,9 +157,9 @@ export function SponsorsSection() {
         </div>
       </Card>
 
-      <section aria-labelledby="sponsor-partners-heading" className="mt-9">
-        <h3 id="sponsor-partners-heading" className="font-display text-[24px] font-bold leading-[32px] text-white">Sponsor &amp; Partner Logos</h3>
-        <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-blue-100">Partner names and logos will appear here as sponsorships are confirmed.</p>
+      <section aria-labelledby="sponsor-partners-heading" className="mt-12">
+        <h3 id="sponsor-partners-heading" className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Sponsor &amp; Partner Logos</h3>
+        <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">Partner names and logos will appear here as sponsorships are confirmed.</p>
         <div className="mt-5 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* TODO: Replace sponsor logo placeholders with confirmed partner logos */}
           <ul className="grid h-full gap-4 sm:grid-cols-2 lg:col-span-8">

@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { Camera, CheckCircle2 } from "lucide-react";
 import { conference } from "@/app/data/conference";
 import { galleryItems, secretariat, videoGalleryItems, type GalleryItem } from "@/app/data/contactFooter";
 import { cn } from "@/app/lib/utils";
@@ -25,9 +25,14 @@ function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; clas
                 asset={{
                   label: placeholderLabel,
                   dimensions: `${width} × ${height}`,
+                  src: "/image/photo.jpg",
+                  alt: `${categoryTag} post-event gallery preview`,
+                  width,
+                  height,
                 }}
                 style={{ aspectRatio: `${width} / ${height}` }}
-                className="w-full"
+                className="w-full overflow-hidden rounded-lg"
+                imageClassName="h-full w-full object-cover"
                 showDimensions
               />
             </div>
@@ -44,15 +49,16 @@ function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; clas
 
 export function ContactSection() {
   return (
+    <>
     <section
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 border-t border-slate-200 bg-[#FFFFFF] py-16 md:py-20"
+      className="w-full scroll-mt-24 border-t border-white/15 bg-[#235B9E] py-16 text-white md:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-8">
-          <h2 id="contact-heading" className="contact-heading">
+        <header className="mt-0 mb-10 pt-0">
+          <h2 id="contact-heading" className="contact-heading mt-0 pt-0 !text-[#FFFFFF]">
             Contact Us
           </h2>
         </header>
@@ -63,7 +69,7 @@ export function ContactSection() {
           <div className="lg:col-span-6">
             {/* Top Block: Secretariat & Organizing Committee Card */}
             {/* TODO: Replace or update with any additional client-supplied secretariat desk details */}
-            <div className="rounded-2xl border border-slate-200 bg-[#FAF4ED] p-6 shadow-none md:p-7">
+            <div className="rounded-2xl border border-white/20 bg-[#FAF4ED] p-6 shadow-none md:p-7">
               <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
                 Contact — IPSICON 2027 Secretariat &amp; Organizing Committee
               </h3>
@@ -93,10 +99,10 @@ export function ContactSection() {
             </div>
 
             {/* Bottom Block: Guidance Bullet Points */}
-            <ul className="mt-6 space-y-3 border-t border-slate-200 pt-6">
+            <ul className="mt-6 space-y-3 border-t border-white/20 pt-6">
               {conferenceGuidance.map((item) => (
-                <li key={item} className="flex items-start gap-3 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
-                  <CheckCircle2 className="mt-1 size-5 shrink-0 text-[#195578]" aria-hidden="true" />
+                <li key={item} className="flex items-start gap-3 font-sans text-[16px] font-normal leading-[26px] text-white/95">
+                  <CheckCircle2 className="mt-1 size-5 shrink-0 text-[#f58634]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -104,36 +110,41 @@ export function ContactSection() {
           </div>
 
           {/* Right Column: Enquiry Form Card */}
-          <div className="rounded-2xl border border-slate-200 bg-[#EEF2F7] p-6 shadow-none md:p-8 lg:col-span-6">
+          <div className="rounded-2xl border border-white/20 bg-[#EEF2F7] p-6 shadow-none md:p-8 lg:col-span-6">
             <h3 className="mb-5 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
               Send an Enquiry
             </h3>
             <EnquiryForm />
           </div>
         </div>
-
-        {/* Post-Event Gallery Strip (TODO: activate with approved photos/videos after January 23-24, 2027) */}
-        <section aria-labelledby="gallery-heading" className="mt-14 border-t border-slate-200 pt-10">
-          <div className="mb-4">
-            <h3 id="gallery-heading" className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-              Post-Event Gallery (January 23–24, 2027)
-            </h3>
-            <p className="mt-1 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
-              Photo and video highlights will be published here once event media from January 23–24, 2027 is shared (TODO: replace placeholders with approved post-event media).
-            </p>
-          </div>
-          <Entrance>
-            <section aria-labelledby="photo-gallery-heading">
-              <h4 id="photo-gallery-heading" className="mb-3 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Photos</h4>
-              <GalleryGrid items={galleryItems} className="lg:grid-cols-3" />
-            </section>
-            <section aria-labelledby="video-gallery-heading" className="mt-7">
-              <h4 id="video-gallery-heading" className="mb-3 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Videos</h4>
-              <GalleryGrid items={videoGalleryItems} className="max-w-3xl" />
-            </section>
-          </Entrance>
-        </section>
       </div>
     </section>
+
+    {/* Post-Event Gallery Strip (TODO: activate with approved photos/videos after January 23-24, 2027) */}
+    <section aria-labelledby="gallery-heading" className="w-full border-t border-slate-200 bg-[#FFFFFF] py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          {/* TODO: Replace with approved gallery icon/asset if needed */}
+          <h3 id="gallery-heading" className="mt-0 flex items-center gap-3 pt-0 font-display text-[36px] font-bold leading-[40px] text-[#2664a8]">
+            <Camera className="h-7 w-7 shrink-0 text-[#f58634]" aria-hidden="true" />
+            <span>Post-Event Gallery (January 23–24, 2027)</span>
+          </h3>
+          <p className="mt-3 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
+            Photo and video highlights will be published here once event media from January 23–24, 2027 is shared (TODO: replace placeholders with approved post-event media).
+          </p>
+        </div>
+        <Entrance>
+          <section aria-labelledby="photo-gallery-heading">
+            <h4 id="photo-gallery-heading" className="mb-3 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Photos</h4>
+            <GalleryGrid items={galleryItems} className="lg:grid-cols-3" />
+          </section>
+          <section aria-labelledby="video-gallery-heading" className="mt-7">
+            <h4 id="video-gallery-heading" className="mb-3 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Videos</h4>
+            <GalleryGrid items={videoGalleryItems} className="max-w-3xl" />
+          </section>
+        </Entrance>
+      </div>
+    </section>
+    </>
   );
 }

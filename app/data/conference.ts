@@ -2,7 +2,7 @@ import { clientFeatures, type HttpsUrl } from "./clientConfirmations";
 import { conferenceBrochure } from "./conferenceBrochure";
 
 export type SectionId =
-  | "home"
+  | "ipsicon-2027"
   | "about"
   | "speakers"
   | "programme"

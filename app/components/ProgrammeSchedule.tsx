@@ -37,7 +37,7 @@ export function ProgrammeSchedule({
 }) {
   const [track, setTrack] = useState<ProgrammeTrack | "all">("all");
   const dayTabs = [
-    ...programmeDays.map(({ id, dayLabel, dateLabel }) => ({ id, label: `${dayLabel} — ${dateLabel}` })),
+    ...programmeDays.map(({ id, dayLabel, dateLabel }) => ({ id, label: `${dayLabel} · ${dateLabel}` })),
     { id: "all", label: "All Days" } as const,
   ];
   const trackOptions = [
@@ -89,7 +89,7 @@ export function ProgrammeSchedule({
                 <section key={id} aria-labelledby={`programme-${id}-heading`} className="overflow-hidden rounded-xl border border-line bg-surface">
                   <h3 id={`programme-${id}-heading`} className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3 font-sans text-lg font-semibold leading-tight text-[#000000] sm:px-5">
                     <CalendarDays className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                    {dayLabel} — {dateLabel}
+                    {dayLabel} · {dateLabel}
                   </h3>
                   {sessions.length ? (
                     <ol className="divide-y divide-line">

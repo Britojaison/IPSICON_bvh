@@ -49,7 +49,7 @@ export const aboutOverview: AboutOverview = {
       "Over two days, participants will engage in keynote addresses, pre-conference workshops, panel discussions, and oral paper presentations designed to foster interdisciplinary dialogue, research collaboration, and clinical capacity building.",
     ],
     attribution:
-      "We look forward to welcoming you to Mumbai for an inspiring academic experience. — Dr. Ajay Sankhe, Chief Patron, IPSICON 2027 · Director & Founder Member, Bhaktivedanta Hospital & Research Institute",
+      "We look forward to welcoming you to Mumbai for an inspiring academic experience. Dr. Ajay Sankhe, Chief Patron, IPSICON 2027 · Director & Founder Member, Bhaktivedanta Hospital & Research Institute",
   },
 };
 

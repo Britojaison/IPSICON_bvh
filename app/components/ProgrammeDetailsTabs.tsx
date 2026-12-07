@@ -62,11 +62,10 @@ export function ProgrammeDetailsTabs() {
                 <h3 className="mb-6 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
                   Workshop Objectives (23 January 2027 · 2:00 PM – 5:00 PM)
                 </h3>
-                <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
+                <ul className="grid list-disc gap-x-12 gap-y-5 pl-5 marker:text-[#195578] sm:grid-cols-2">
                   {workshopObjectives.map((objective) => (
-                    <li key={objective} className="flex items-start gap-2.5 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
-                      <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#195578]" aria-hidden="true" />
-                      <span>{objective}</span>
+                    <li key={objective} className="font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
+                      {objective}
                     </li>
                   ))}
                 </ul>
@@ -105,7 +104,7 @@ export function ProgrammeDetailsTabs() {
                   Scientific Program (23–24 January 2027)
                 </h3>
                 <p className="font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
-                  The finalized Scientific Program PDF—covering plenary keynotes, parallel symposia, oral paper presentations, and workshop timings—will be available for download here.
+                  The finalized Scientific Program PDF (covering plenary keynotes, parallel symposia, oral paper presentations, and workshop timings) will be available for download here.
                 </p>
               </div>
 

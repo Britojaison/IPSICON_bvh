@@ -18,7 +18,7 @@ export function RegistrationFeeTabs({
   periods: readonly string[];
 }) {
   return (
-    <Tabs label="Registration fee categories" tabs={feeTabs} variant="editorial">
+    <Tabs label="Registration fee categories" tabs={feeTabs} variant="editorial" onDarkSurface>
       {(tabId) => {
         if (tabId === "workshops") {
           return (
@@ -51,7 +51,7 @@ export function RegistrationFeeTabs({
 
         return (
           <>
-            <Card className="hidden overflow-hidden border-[#E2E8F0] lg:block">
+            <Card className="hidden overflow-hidden rounded-2xl border border-white/20 bg-[#FFFFFF] shadow-none lg:block">
               <table className="w-full border-collapse text-left">
                 <caption className="sr-only">Delegate fee comparison in Indian rupees</caption>
                 <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-sm font-semibold text-[#172D65]">
