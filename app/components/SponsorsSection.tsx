@@ -89,7 +89,7 @@ export function SponsorsSection() {
       {/* 4-Column Tier Cards */}
       <section aria-labelledby="sponsorship-tiers-heading" className="mt-12">
         <h3 id="sponsorship-tiers-heading" className="mb-4 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-          Sponsorship Tiers
+          Sponsorship Tiers (Placeholder)
         </h3>
         <Entrance>
           <ul className="grid grid-cols-1 gap-6 auto-rows-fr sm:grid-cols-2 lg:grid-cols-4">
@@ -115,6 +115,10 @@ export function SponsorsSection() {
                       </p>
                       <p className="mt-3 font-sans text-[15px] leading-6 text-slate-700">{tagline}</p>
                       <div className="my-5 border-t border-slate-300/60" aria-hidden="true" />
+                      {/* TODO: Replace placeholder key benefits with confirmed tier entitlements */}
+                      <p className="mb-2.5 font-sans text-[11px] font-semibold tracking-[0.1em] text-slate-500 uppercase">
+                        Key Benefits (Placeholder)
+                      </p>
                       <ul className="space-y-3 font-sans text-[15px] leading-6 text-[#000000]">
                         {benefits.map((benefit) => (
                           <li key={benefit} className="flex items-start gap-2.5">
@@ -133,26 +137,29 @@ export function SponsorsSection() {
       </section>
 
       {/* Additional Notes, Contact Numbers & Download Sponsorship Brochure CTA */}
-      <Card className="mt-8 border-slate-200 bg-white p-5 sm:p-6">
+      <Card className="mt-8 border-slate-200 bg-white p-5 shadow-none sm:p-6">
         <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="space-y-3">
             <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Sponsorship Notes &amp; Direct Contacts</h3>
-            <p className="font-sans text-sm leading-relaxed text-[#000000]">
-              Custom co-sponsorships, academic session grants, and exhibition stall allocations can be tailored upon request.
+            {/* TODO: Replace additional notes placeholder with final sponsorship terms */}
+            <p className="rounded-lg border border-dashed border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 font-sans text-sm leading-relaxed text-[#000000]">
+              [Additional Notes Placeholder: Custom co-sponsorships, academic session grants, and exhibition stall allocations can be tailored upon request. TODO: confirm final sponsorship terms.]
             </p>
+            {/* TODO: Confirm final sponsorship contact persons and phone numbers */}
             <ul className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm">
               {sponsorshipContacts.map(({ name, phone, href }) => (
-                <li key={phone} className="flex items-center gap-2">
+                <li key={phone} className="flex flex-wrap items-center gap-2">
                   <Phone className="size-4 shrink-0 text-[#195578]" aria-hidden="true" />
                   <span className="font-medium text-[#000000]">{name}:</span>
                   <a href={href} className="font-semibold text-[#195578] underline underline-offset-4">{phone}</a>
+                  <span className="text-xs text-slate-500">(Contact Number Placeholder)</span>
                 </li>
               ))}
             </ul>
           </div>
           {/* TODO: Place finalized Sponsorship Brochure PDF under public/ and set sponsorshipInfo.brochure.path */}
-          <div className="flex flex-wrap items-start gap-3">
-            <DocumentDownload document={brochure} statusId="sponsorship-brochure-pending" className="bg-white" />
+          <div className="flex flex-wrap items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] p-3.5">
+            <DocumentDownload document={brochure} statusId="sponsorship-brochure-pending" className="bg-white shadow-none" />
           </div>
         </div>
       </Card>

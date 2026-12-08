@@ -36,6 +36,17 @@ body {
 }
 
 @layer base {
+  *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+    caret-color: transparent;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    caret-color: auto;
+  }
+
   h1,
   h2 {
     font-family: var(--font-libre-baskerville), "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;

@@ -105,7 +105,7 @@ export const sponsorshipInfo: SponsorshipInfo = {
   brochure: {
     label: "Download Sponsorship Brochure",
     path: clientFeatures.sponsorshipBrochurePath,
-    pending: "Sponsorship brochure PDF coming soon.",
+    pending: "[Download Sponsorship Brochure CTA Placeholder: PDF coming soon (TODO: upload finalized PDF)]",
   },
   tiers,
   logoSlots,
