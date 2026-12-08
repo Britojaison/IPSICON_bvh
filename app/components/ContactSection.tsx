@@ -15,11 +15,11 @@ const conferenceGuidance = [
 
 function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; className?: string }) {
   return (
-    <ul className={cn("grid gap-4 sm:grid-cols-2", className)}>
+    <ul className={cn("grid grid-cols-2 gap-3 sm:gap-4", className)}>
       {items.map(({ id, captionPlaceholder, categoryTag, placeholderLabel, dimensions: { width, height } }) => (
         <li key={id} className="min-w-0">
           <figure className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-none">
-            <div className="border-b border-slate-200 bg-[#F8FAFC] p-3">
+            <div className="border-b border-slate-200 bg-[#F8FAFC] p-2 sm:p-3">
               {/* TODO: Replace with approved post-event gallery media */}
               <AssetPlaceholder
                 asset={{
@@ -36,9 +36,9 @@ function GalleryGrid({ items, className }: { items: readonly GalleryItem[]; clas
                 showDimensions
               />
             </div>
-            <figcaption className="p-4">
-              <span className="inline-block rounded-full bg-[#EAF5FA] px-2.5 py-1 font-sans text-xs font-semibold text-[#195578]">{categoryTag}</span>
-              <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">{captionPlaceholder}</p>
+            <figcaption className="p-3 sm:p-4">
+              <span className="inline-block rounded-full bg-[#EAF5FA] px-2 py-0.5 font-sans text-[11px] font-semibold text-[#195578] sm:px-2.5 sm:py-1 sm:text-xs">{categoryTag}</span>
+              <p className="mt-1.5 font-sans text-[13px] leading-5 font-normal break-words text-[#000000] sm:mt-2 sm:text-[16px] sm:leading-[26px]">{captionPlaceholder}</p>
             </figcaption>
           </figure>
         </li>
@@ -52,7 +52,6 @@ export function ContactSection() {
     <>
     <section
       id="contact"
-      tabIndex={-1}
       aria-labelledby="contact-heading"
       className="w-full scroll-mt-24 border-t border-white/15 bg-[#235B9E] py-16 text-white md:py-20"
     >
@@ -125,8 +124,8 @@ export function ContactSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           {/* TODO: Replace with approved gallery icon/asset if needed */}
-          <h3 id="gallery-heading" className="mt-0 flex items-center gap-3 pt-0 font-display text-[36px] font-bold leading-[40px] text-[#2664a8]">
-            <Camera className="h-7 w-7 shrink-0 text-[#f58634]" aria-hidden="true" />
+          <h3 id="gallery-heading" className="mt-0 flex items-center gap-3 pt-0 font-display text-[26px] leading-tight font-bold text-[#2664a8] sm:text-[36px] sm:leading-[40px]">
+            <Camera className="h-6 w-6 shrink-0 text-[#f58634] sm:h-7 sm:w-7" aria-hidden="true" />
             <span>Post-Event Gallery (January 23–24, 2027)</span>
           </h3>
           <p className="mt-3 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">

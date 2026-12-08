@@ -18,6 +18,7 @@ export interface ProfileMember {
   category: ProfileCategory;
   placeholderLabel: string;
   dimensions: { width: number; height: number };
+  photoUrl?: string;
 }
 
 export interface AboutOverview {

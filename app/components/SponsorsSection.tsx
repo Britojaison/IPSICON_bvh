@@ -92,38 +92,38 @@ export function SponsorsSection() {
           Sponsorship Tiers (Placeholder)
         </h3>
         <Entrance>
-          <ul className="grid grid-cols-1 gap-6 auto-rows-fr sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
             {tiers.map(({ id, name, tagline, investmentNote, benefits }) => {
               const visual = tierVisuals[id] ?? tierVisuals.bronze;
               return (
                 <li key={id} className="min-w-0">
                   <Card
                     className={cn(
-                      "flex h-full flex-col rounded-2xl p-7 shadow-none",
+                      "flex h-full flex-col rounded-2xl p-4 shadow-none sm:p-6 lg:p-7",
                       visual.cardClass,
                     )}
                   >
                     <div>
-                      <p className={cn("font-sans text-[11px] font-semibold tracking-[0.12em] uppercase", visual.eyebrowClass)}>
+                      <p className={cn("font-sans text-[10px] font-semibold tracking-[0.1em] uppercase sm:text-[11px] sm:tracking-[0.12em]", visual.eyebrowClass)}>
                         {visual.eyebrow}
                       </p>
-                      <h4 className="mt-1.5 font-display text-[26px] font-bold leading-tight text-[#2664a8]">
+                      <h4 className="mt-1 font-display text-[20px] leading-tight font-bold text-[#2664a8] sm:mt-1.5 sm:text-[26px]">
                         {name}
                       </h4>
-                      <p className="mt-1 font-sans text-lg font-bold tabular-nums text-[#1d3e8b]">
+                      <p className="mt-1 font-sans text-base font-bold tabular-nums text-[#1d3e8b] sm:text-lg">
                         {investmentNote}
                       </p>
-                      <p className="mt-3 font-sans text-[15px] leading-6 text-slate-700">{tagline}</p>
-                      <div className="my-5 border-t border-slate-300/60" aria-hidden="true" />
+                      <p className="mt-2 font-sans text-[13px] leading-5 text-slate-700 sm:mt-3 sm:text-[15px] sm:leading-6">{tagline}</p>
+                      <div className="my-3.5 border-t border-slate-300/60 sm:my-5" aria-hidden="true" />
                       {/* TODO: Replace placeholder key benefits with confirmed tier entitlements */}
-                      <p className="mb-2.5 font-sans text-[11px] font-semibold tracking-[0.1em] text-slate-500 uppercase">
+                      <p className="mb-2 font-sans text-[10px] font-semibold tracking-[0.08em] text-slate-500 uppercase sm:mb-2.5 sm:text-[11px] sm:tracking-[0.1em]">
                         Key Benefits (Placeholder)
                       </p>
-                      <ul className="space-y-3 font-sans text-[15px] leading-6 text-[#000000]">
+                      <ul className="space-y-2 font-sans text-[13px] leading-5 break-words text-[#000000] sm:space-y-3 sm:text-[15px] sm:leading-6">
                         {benefits.map((benefit) => (
-                          <li key={benefit} className="flex items-start gap-2.5">
-                            <Check className="mt-1 h-4 w-4 shrink-0 text-[#1d3e8b]" aria-hidden="true" />
-                            <span>{benefit}</span>
+                          <li key={benefit} className="flex items-start gap-2 sm:gap-2.5">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1d3e8b] sm:mt-1 sm:h-4 sm:w-4" aria-hidden="true" />
+                            <span className="min-w-0">{benefit}</span>
                           </li>
                         ))}
                       </ul>
@@ -169,10 +169,10 @@ export function SponsorsSection() {
         <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">Partner names and logos will appear here as sponsorships are confirmed.</p>
         <div className="mt-5 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* TODO: Replace sponsor logo placeholders with confirmed partner logos */}
-          <ul className="grid h-full gap-4 sm:grid-cols-2 lg:col-span-8">
+          <ul className="grid h-full grid-cols-2 gap-3 sm:gap-4 lg:col-span-8">
             {logoSlots.map(({ id, tierName, partnerNamePlaceholder, placeholderLabel }) => (
               <li key={id} className="min-w-0">
-                <Card className="flex h-full flex-col border-[#E2E8F0] p-5">
+                <Card className="flex h-full flex-col border-[#E2E8F0] p-3.5 shadow-none sm:p-5">
                   <AssetPlaceholder
                     asset={{
                       label: placeholderLabel,
@@ -182,11 +182,11 @@ export function SponsorsSection() {
                       width: 350,
                       height: 350,
                     }}
-                    className="mb-4 h-28 w-full overflow-hidden rounded-lg bg-[#F8FAFC] p-2"
+                    className="mb-3 h-24 w-full overflow-hidden rounded-lg bg-[#F8FAFC] p-2 sm:mb-4 sm:h-28"
                     imageClassName="h-full w-full object-contain"
                   />
-                  <p className="font-sans text-sm font-semibold text-[#172D65]">{tierName}</p>
-                  <p className="mt-1 font-sans text-sm text-[#000000]">{partnerNamePlaceholder}</p>
+                  <p className="font-sans text-xs font-semibold text-[#172D65] sm:text-sm">{tierName}</p>
+                  <p className="mt-0.5 font-sans text-xs text-[#000000] sm:mt-1 sm:text-sm">{partnerNamePlaceholder}</p>
                 </Card>
               </li>
             ))}

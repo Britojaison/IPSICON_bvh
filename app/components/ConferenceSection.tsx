@@ -20,7 +20,7 @@ export function ConferenceSection({
   descriptionClassName?: string;
 }) {
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-heading`} className={cn("scroll-mt-24 py-16 md:py-20", className)}>
+    <section id={id} aria-labelledby={`${id}-heading`} className={cn("scroll-mt-24 py-16 md:py-20", className)}>
       <div className="site-container">
         <header className="mt-0 mb-10 pt-0">
           <h2 id={`${id}-heading`} className={cn("mt-0 pt-0 font-display text-[36px] font-bold leading-[40px] text-[#2664a8]", headingClassName)}>

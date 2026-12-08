@@ -74,18 +74,18 @@ export function ProgrammeDetailsTabs() {
               <hr className="my-10 border-t border-[#E2E8F0]" />
 
               {/* Part 2: 3 Workshop Session Cards */}
-              <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3 lg:gap-8">
                 {workshopSessions.map(({ id, title, facilitator, timing }) => (
                   <li key={id} className="min-w-0">
-                    <div className="flex h-full flex-col rounded-2xl border border-slate-200 border-t-4 border-t-[#235B9E] bg-white p-6 shadow-none md:p-8">
-                      <p className="mb-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#195578]">
+                    <div className="flex h-full flex-col rounded-2xl border border-slate-200 border-t-4 border-t-[#235B9E] bg-white p-5 shadow-none sm:p-6 md:p-8">
+                      <p className="mb-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#195578] sm:mb-4">
                         <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
                         {timing}
                       </p>
-                      <h4 className="mb-6 font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
+                      <h4 className="mb-4 font-display text-[20px] leading-snug font-bold text-[#2664a8] sm:mb-6 sm:text-[24px] sm:leading-[32px]">
                         {title}
                       </h4>
-                      <p className="mt-auto border-t border-slate-100 pt-4 font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
+                      <p className="mt-auto border-t border-slate-100 pt-3.5 font-sans text-[15px] leading-6 font-normal text-[#000000] sm:pt-4 sm:text-[16px] sm:leading-[26px]">
                         <strong className="font-semibold text-[#172D65]">Facilitator:</strong> {facilitator}
                       </p>
                     </div>

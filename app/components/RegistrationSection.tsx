@@ -22,7 +22,6 @@ export function RegistrationSection() {
     <>
       <section
         id="registration"
-        tabIndex={-1}
         aria-labelledby="registration-heading"
         className="scroll-mt-24 bg-[#FFFFFF] py-16 md:py-20"
       >

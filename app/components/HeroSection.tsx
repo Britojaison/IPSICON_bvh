@@ -10,7 +10,7 @@ export function HeroSection() {
   const { assets, brochure, registration, showCountdown, title } = conference;
 
   return (
-    <section id="ipsicon-2027" tabIndex={-1} aria-labelledby="conference-heading" className="relative scroll-mt-24 overflow-hidden bg-[#EAF5FA]">
+    <section id="ipsicon-2027" aria-labelledby="conference-heading" className="relative scroll-mt-24 overflow-hidden bg-[#EAF5FA]">
       {/* TODO: Replace temporary banner.jpg with final approved hero banner */}
       <div className="relative flex min-h-[430px] flex-col justify-between py-10 md:min-h-[470px] md:py-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

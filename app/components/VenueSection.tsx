@@ -34,7 +34,7 @@ export function VenueSection() {
     <ConferenceSection id="venue" title="Venue & Nearby Accommodation" className="scroll-mt-24 bg-[#FFFFFF]">
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Left: Full Conference Secretariat / Venue Address & Map Placeholder */}
-        <Card className="flex flex-col rounded-2xl border border-slate-200/90 border-t-4 border-t-[#1d3e8b] bg-[#EEF2F7] p-6 shadow-none lg:col-span-5">
+        <Card className="flex min-w-0 flex-col rounded-2xl border border-slate-200/90 border-t-4 border-t-[#1d3e8b] bg-[#EEF2F7] p-5 shadow-none sm:p-6 lg:col-span-5">
           <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#1d3e8b] uppercase">
             Conference Secretariat &amp; Venue
           </p>
@@ -87,12 +87,12 @@ export function VenueSection() {
         </Card>
 
         {/* Right: 3-Card Row for Nearby Accommodation */}
-        <div className="lg:col-span-7">
-          <h3 className="mb-4 flex items-center gap-2.5 font-display text-2xl font-bold text-[#2664a8]">
+        <div className="min-w-0 lg:col-span-7">
+          <h3 className="mb-4 flex items-center gap-2.5 font-display text-xl font-bold text-[#2664a8] sm:text-2xl">
             <BedDouble className="h-5 w-5 shrink-0 text-[#f58634]" aria-hidden="true" />
             Nearby Accommodation
           </h3>
-          <ul className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
+          <ul className="grid auto-rows-fr grid-cols-2 items-stretch gap-3 sm:grid-cols-3 sm:gap-4">
             {nearbyHotels.map(({ id, name, tariff, address }, index) => {
               const linkedHotel = venue.accommodation[index];
               return (
