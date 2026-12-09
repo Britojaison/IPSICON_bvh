@@ -76,10 +76,10 @@ export const clientConfirmations: ClientConfirmationConfig = {
   sponsorship: {
     label: "Sponsorship enquiry",
     options: ["Downloadable sponsorship brochure", "Sponsorship enquiry form"],
-    status: "pending-confirmation",
+    status: "confirmed-external",
+    approved: { method: "brochure", path: "/Bouchure/Sponcership Brochure.pdf" },
     defaultBehaviorNote: "Sponsorship enquiries point to Contact, and the brochure has a pending state.",
-    // TODO: Supply the approved PDF under public/ or confirm the external sponsorship form URL.
-    openDecision: "Choose the brochure or enquiry form and provide the approved document or form destination.",
+    openDecision: "Sponsorship brochure PDF is active at /Bouchure/Sponcership Brochure.pdf.",
   },
   accommodation: {
     label: "Accommodation",

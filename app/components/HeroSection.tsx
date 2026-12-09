@@ -31,12 +31,19 @@ export function HeroSection() {
           {/* Centered & slightly lowered: IPSICON 2027, Conference Title, unboxed CME/MMC lines & Download Brochure CTA */}
           <Entrance className="mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center space-y-5 pt-14 pb-8 text-center md:pt-[4.5rem]">
             <div className="space-y-3">
+              <p className="font-sans text-xs font-semibold tracking-[0.1em] text-[#172D65] uppercase sm:text-sm">
+                Bhaktivedanta Hospital &amp; Research Institute, Mumbai
+              </p>
               <h1 id="conference-heading" className="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] text-[#172D65]">
                 {title}
               </h1>
-              <h2 className="font-display text-[24px] font-bold leading-[32px] text-black">
+              <h2 className="font-display text-[20px] leading-[28px] font-bold text-black sm:text-[24px] sm:leading-[32px]">
                 {conferenceBrochure.title}
               </h2>
+              <p className="font-sans text-[18px] leading-[28px] font-medium text-[#172D65]">
+                Pre-Conference Workshops: <strong className="font-semibold">23rd January 2027</strong> · Main Conference: <strong className="font-semibold">24th January 2027</strong>
+                <span className="mt-1 block">Conveners: Dr. Aleya Sanyal &amp; Dr. Papiya Sanyal</span>
+              </p>
             </div>
 
             {/* Brochure Download CTA (TODO: verify final brochure PDF path in conference.ts) */}

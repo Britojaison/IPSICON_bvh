@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Check, MapPin } from "lucide-re
 import { clientFeatures } from "@/app/data/clientConfirmations";
 import { registrationInfo } from "@/app/data/registration";
 import { AssetPlaceholder } from "./AssetPlaceholder";
+import { CopyValueButton } from "./CopyValueButton";
 import { Entrance } from "./Entrance";
 import { RegistrationButton } from "./RegistrationButton";
 import { RegistrationFeeTabs } from "./RegistrationFeeTabs";
@@ -59,17 +60,23 @@ export function RegistrationSection() {
             </Card>
 
             <Card className="border-slate-200 bg-white p-5 shadow-none sm:p-6">
-              <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Bank Details &amp; Payment QR</h3>
-              <div className="mt-4 grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_13.75rem]">
+              <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">Payment Options: Bank Details &amp; QR</h3>
+              <div className="mt-4 grid grid-cols-1 items-start gap-5 sm:grid-cols-[minmax(0,1fr)_13.75rem]">
                 <dl className="grid gap-3 font-sans text-sm">
                   {bankFields.map(({ label, value }) => (
-                    <div key={label} className="min-w-0">
-                      <dt className="font-semibold text-[#172D65]">{label}</dt>
-                      <dd className="mt-0.5 leading-relaxed wrap-anywhere text-[#000000]">{value}</dd>
+                    <div key={label} className="min-w-0 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="font-semibold text-[#172D65]">{label}</dt>
+                        <CopyValueButton label={label} value={value} />
+                      </div>
+                      <dd className="mt-1 leading-relaxed break-words text-[#000000]">{value}</dd>
                     </div>
                   ))}
                 </dl>
                 <div className="flex flex-col items-start">
+                  <p className="mb-2 font-sans text-xs font-semibold tracking-wider text-[#172D65] uppercase">
+                    CME INCOME · TID: 62820073
+                  </p>
                   <AssetPlaceholder
                     asset={{
                       label: "Static Payment QR Code",

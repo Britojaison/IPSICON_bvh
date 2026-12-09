@@ -47,36 +47,36 @@ const tiers: readonly SponsorshipTier[] = [
     id: "platinum",
     name: "Platinum",
     tagline: "Principal branding across the conference.",
-    investmentNote: "₹3–5L",
+    investmentNote: "INR 3–5 lakhs",
     highlighted: true,
-    benefits: ["Principal logo placement on event materials", "Main hall branding", "Exhibition allocation & delegate passes"],
+    benefits: ["Premium exhibition space", "Logo in brochure & hall screens", "Extensive social media promotion"],
     logoSlotCount: 1,
   },
   {
     id: "gold",
     name: "Gold",
     tagline: "High-visibility branding across conference spaces.",
-    investmentNote: "₹1–3L",
+    investmentNote: "INR 1–3 lakhs",
     highlighted: false,
-    benefits: ["Logo placement on selected event materials", "On-site partner signage", "Complimentary delegate passes"],
+    benefits: ["Prime stall", "Logo in brochure", "Social media promotion"],
     logoSlotCount: 1,
   },
   {
     id: "silver",
     name: "Silver",
     tagline: "Recognition associated with a scientific session.",
-    investmentNote: "₹50k–1L",
+    investmentNote: "INR 50,000–1 lakh",
     highlighted: false,
-    benefits: ["Session branding", "Acknowledgement in the programme", "Delegate passes"],
+    benefits: ["Standard stall", "Logo in brochure", "Social media promotion"],
     logoSlotCount: 2,
   },
   {
     id: "bronze",
     name: "Bronze",
     tagline: "Exhibition & supporter recognition on-site.",
-    investmentNote: "₹25k–50k",
+    investmentNote: "INR 25,000–50,000",
     highlighted: false,
-    benefits: ["Supporter acknowledgement", "Stall / promotional literature display", "Exhibitor pass"],
+    benefits: ["Branding benefits based on amount and availability"],
     logoSlotCount: 0,
   },
 ];
@@ -94,7 +94,7 @@ const logoSlots = tiers.flatMap(({ id, name, logoSlotCount }) =>
 
 export const sponsorshipInfo: SponsorshipInfo = {
   overview:
-    "Explore how institutions and industry partners can support IPSICON 2027. Opportunities include conference branding, session partnerships and exhibition space. Package details and investments are pending confirmation.",
+    "Your sponsorship supports the advancement of psychosocial and spiritual interventions in holistic clinical care and innovation while providing your brand with prime visibility and valuable engagement across platforms.",
   event: {
     name: conference.title,
     dates: conference.dates.label,

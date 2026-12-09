@@ -1,6 +1,24 @@
 import { aboutOverview } from "@/app/data/aboutAndSpeakers";
 import { Card } from "./ui/card";
 
+const keyFocusAreas = [
+  {
+    number: "01",
+    title: "Biopsychosocial and Spiritual Integration & Measurable Outcomes",
+    description: "Integrating holistic care approaches with measurable clinical and patient-reported outcomes.",
+  },
+  {
+    number: "02",
+    title: "Embedding Interventions into Clinical Pathways",
+    description: "Bringing holistic interventions into routine clinical care.",
+  },
+  {
+    number: "03",
+    title: 'Training the "New Workforce"',
+    description: "Building future-ready professionals in integrative care.",
+  },
+] as const;
+
 export function AboutSection() {
   const { heading, paragraphs, welcome } = aboutOverview;
 
@@ -19,7 +37,7 @@ export function AboutSection() {
         </header>
 
         {/* Welcome Message from the Organizing Committee */}
-        <Card className="mx-auto max-w-4xl border border-slate-200 bg-[#FFFFFF] p-5 sm:p-8">
+        <Card className="mx-auto max-w-4xl border border-slate-200 bg-[#FFFFFF] p-5 shadow-none sm:p-8">
           <h3 className="font-display text-[20px] leading-[28px] font-bold text-[#2664a8] sm:text-[24px] sm:leading-[32px]">
             {welcome.heading}
           </h3>
@@ -34,6 +52,27 @@ export function AboutSection() {
             </figcaption>
           </figure>
         </Card>
+
+        {/* Key Focus Areas */}
+        <section aria-labelledby="key-focus-heading" className="mt-12">
+          <h3 id="key-focus-heading" className="mb-5 text-center font-display text-[24px] leading-[32px] font-bold text-[#2664a8]">
+            Key Focus Areas
+          </h3>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {keyFocusAreas.map(({ number, title, description }) => (
+              <li key={number} className="min-w-0">
+                <Card className="flex h-full flex-col gap-3 rounded-2xl border border-slate-200 border-t-4 border-t-[#2664a8] bg-[#EEF2F7] p-5 shadow-none sm:p-6">
+                  <h4 className="font-display text-lg leading-snug font-bold text-[#2664a8]">
+                    {title}
+                  </h4>
+                  <p className="font-sans text-sm leading-relaxed text-slate-700">
+                    {description}
+                  </p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );
