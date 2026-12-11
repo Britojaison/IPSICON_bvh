@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <section id="ipsicon-2027" aria-labelledby="conference-heading" className="relative scroll-mt-24 overflow-hidden bg-[#EAF5FA]">
       {/* TODO: Replace temporary banner.jpg with final approved hero banner */}
-      <div className="relative flex min-h-[430px] flex-col justify-between py-10 md:min-h-[470px] md:py-12">
+      <div className="relative flex min-h-[460px] flex-col justify-between py-10 sm:min-h-[500px] lg:min-h-[540px] lg:py-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {assets.heroBanner.src && (
             <Image
@@ -29,7 +29,7 @@ export function HeroSection() {
 
         <div className="site-container relative z-10 flex flex-1 flex-col justify-between gap-6 md:gap-8">
           {/* Centered & slightly lowered: IPSICON 2027, Conference Title, unboxed CME/MMC lines & Download Brochure CTA */}
-          <Entrance className="mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center space-y-5 pt-14 pb-8 text-center md:pt-[4.5rem]">
+          <Entrance className="mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center space-y-5 pt-8 pb-6 text-center md:pt-12 md:pb-8">
             <div className="space-y-3">
               <p className="font-sans text-xs font-semibold tracking-[0.1em] text-[#172D65] uppercase sm:text-sm">
                 Bhaktivedanta Hospital &amp; Research Institute, Mumbai

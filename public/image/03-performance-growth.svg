@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <g stroke="#1D376B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- walking / progressing person -->
+    <circle cx="34" cy="20" r="7"/>
+    <path d="M31 30c-4 5-5 12-4 19l-2 13M30 34l14 7 9-6M28 48l12 8 11 1M25 62l-8 14M40 56l-1 16 8 10"/>
+    <path d="M17 76l-5 1M47 82l7 1M51 35l4-5"/>
+    <!-- gear -->
+    <path d="M91 15l4 0 2 6 5 2 5-3 4 4-3 5 2 5 6 2v6l-6 2-2 5 3 5-4 4-5-3-5 2-2 6h-6l-2-6-5-2-5 3-4-4 3-5-2-5-6-2v-6l6-2 2-5-3-5 4-4 5 3 5-2 2-6Z" transform="translate(-3 4)"/>
+    <circle cx="91" cy="42" r="13"/>
+    <!-- rising bar chart -->
+    <path d="M17 111V99h13v12M38 111V88h13v23M59 111V77h13v34M80 111V68h13v43"/>
+    <path d="M12 116h88"/>
+  </g>
+</svg>

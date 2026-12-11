@@ -124,11 +124,11 @@ export const conference: Conference = {
     // TODO: Replace temporary banner.jpg with final approved hero banner.
     heroBanner: {
       label: "IPSICON 2027 Hero Banner",
-      dimensions: "935 × 360",
+      dimensions: "1920 × 600",
       src: "/image/banner.jpg",
       alt: "IPSICON 2027 temporary hero banner",
-      width: 935,
-      height: 360,
+      width: 1920,
+      height: 600,
     },
     venueVisual: {
       label: "Venue / Campus Visual",

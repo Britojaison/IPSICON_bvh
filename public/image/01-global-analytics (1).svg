@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <g stroke="#1D376B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- circular growth arrows -->
+    <path d="M27 38c2-12 10-21 21-26"/><path d="m42 10 8 1-2 8"/>
+    <path d="M83 13c10 5 17 14 19 25"/><path d="m104 30-1 9-8-3"/>
+    <path d="M28 53c-2-4-3-8-3-12" opacity=".0"/>
+    <!-- bars and trend line -->
+    <path d="M48 48V38h8v10M64 48V29h8v19M80 48V20h8v28"/>
+    <path d="m42 31 12-8 10 3 13-12 11 2"/>
+    <path d="m82 12 6 4-1-7"/>
+    <!-- globe -->
+    <path d="M64 56c21 0 38 16 38 36 0 20-17 30-38 30S26 112 26 92c0-20 17-36 38-36Z" fill="#1D376B" stroke="#1D376B"/>
+    <path d="M26 88h76M32 108h64M64 57v64M43 61c-7 9-10 20-10 31 0 13 6 24 15 30M85 61c7 9 10 20 10 31 0 13-6 24-15 30" stroke="#fff" stroke-width="2.6"/>
+    <path d="M29 77c10 7 22 10 35 10s25-3 35-10M29 101c10-7 22-10 35-10s25 3 35 10" stroke="#fff" stroke-width="2.4"/>
+  </g>
+</svg>

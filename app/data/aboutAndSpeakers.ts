@@ -67,6 +67,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr. Ajay Sankhe.jpg",
   },
   {
     id: "anand-kumar",
@@ -77,6 +78,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Professor Anand Kumar.jpg",
   },
   {
     id: "hrishikesh-mafatlal",
@@ -87,6 +89,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Hrishikesh.jpg",
   },
   {
     id: "praveen-muley",
@@ -97,6 +100,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Praveen Muley.jpg",
   },
   {
     id: "devendra-save",
@@ -107,6 +111,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Devendra Save.jpg",
   },
   {
     id: "vishnu-agarwal",
@@ -117,6 +122,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/De Vishnu Agarwal.jpg",
   },
   {
     id: "vg-shanbhag",
@@ -127,6 +133,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr V G Shanbhag.jpg",
   },
   {
     id: "siva-prasad-gourbathini",
@@ -137,6 +144,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr. Siva Prasad.JPG",
   },
   {
     id: "sandeep-patil",
@@ -147,6 +155,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Sandeep Patil.jpg",
   },
   {
     id: "nirmal-raut",
@@ -157,6 +166,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Nirmal Raut.jpg",
   },
   {
     id: "vijay-gawali-patron",
@@ -167,6 +177,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Vijay Kr Gawali.jpg",
   },
   {
     id: "surendran-veeraiah",
@@ -177,6 +188,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Surendran Veeraih.jpg",
   },
   {
     id: "sujay-prabhugaonkar",
@@ -187,6 +199,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    // TODO: Supply portrait for Dr. Sujay Prabhugaonkar in public/Speacker/
   },
   {
     id: "suraj-bhagde",
@@ -197,6 +210,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Suraj Bhagde.jpg",
   },
   {
     id: "rekha-wagani",
@@ -207,6 +221,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Dr Rekha Wagani.jpg",
   },
   {
     id: "achyut-sankhe",
@@ -217,6 +232,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Achyut Sankhe.jpg",
   },
   {
     id: "ajay-gadari",
@@ -227,6 +243,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Mr. Ajay Gadhri.jpg",
   },
   {
     id: "aleya-sanyal",
@@ -237,6 +254,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Aleya Sanyal.jpg",
   },
   {
     id: "papiya-sanyal",
@@ -247,6 +265,7 @@ export const organizingCommittee: readonly ProfileMember[] = [
     category: "committee",
     placeholderLabel: "[Portrait Placeholder]",
     dimensions: portraitDimensions,
+    photoUrl: "/Speacker/Papiya Sanyal.jpg",
   },
 ];
 
