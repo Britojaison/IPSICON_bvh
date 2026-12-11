@@ -1,46 +1,28 @@
 import { ArrowUpRight, BedDouble, Plane, TrainFront } from "lucide-react";
 import { clientFeatures } from "@/app/data/clientConfirmations";
 import { conference } from "@/app/data/conference";
-import { AccommodationImage } from "./AccommodationImage";
+import { AccommodationSlider } from "./AccommodationImage";
 import { ConferenceSection } from "./ConferenceSection";
 import { Card } from "./ui/card";
 
-// TODO: Confirm final partner tariffs and exact street addresses with Secretariat.
+// TODO: Confirm final exact street addresses with Secretariat.
 const nearbyHotels = [
   {
-    id: "gcc-hotel-exterior",
+    id: "gcc-hotel-club",
     name: "GCC Hotel & Club",
-    badge: "Hotel" as const,
-    image: "/Accommodation/GCC Hotel & Club Mira Road.jpg",
-    alt: "GCC Hotel & Club Mira Road exterior",
-    tariff: "TBC (conference rate)", // TODO: Confirm conference rate
+    slides: [
+      { src: "/Accommodation/GCC Hotel & Club Mira Road.jpg", alt: "GCC Hotel & Club Mira Road exterior", badge: "Hotel" as const },
+      { src: "/Accommodation/GCC Hotel & Club Room.jpg", alt: "GCC Hotel & Club guest room", badge: "Room" as const },
+    ],
     address: "Mira Road East, Thane (details TBC)", // TODO: Confirm exact street address
   },
   {
-    id: "gcc-hotel-room",
-    name: "GCC Hotel & Club",
-    badge: "Room" as const,
-    image: "/Accommodation/GCC Hotel & Club Room.jpg",
-    alt: "GCC Hotel & Club guest room",
-    tariff: "TBC (conference rate)", // TODO: Confirm conference rate
-    address: "Mira Road East, Thane (details TBC)", // TODO: Confirm exact street address
-  },
-  {
-    id: "iskcon-guest-house-exterior",
+    id: "iskcon-guest-house",
     name: "ISKCON Guest House",
-    badge: "Hotel" as const,
-    image: "/Accommodation/Guest House ISKCON.jpg",
-    alt: "ISKCON Guest House Mira Road exterior",
-    tariff: "TBC (conference rate)", // TODO: Confirm conference rate
-    address: "Mira Road East, Thane (details TBC)", // TODO: Confirm exact street address
-  },
-  {
-    id: "iskcon-guest-house-room",
-    name: "ISKCON Guest House",
-    badge: "Room" as const,
-    image: "/Accommodation/Guest House- ISKCON Mira Road  Room.jpg",
-    alt: "ISKCON Guest House Mira Road room",
-    tariff: "TBC (conference rate)", // TODO: Confirm conference rate
+    slides: [
+      { src: "/Accommodation/Guest House ISKCON.jpg", alt: "ISKCON Guest House Mira Road exterior", badge: "Hotel" as const },
+      { src: "/Accommodation/Guest House- ISKCON Mira Road  Room.jpg", alt: "ISKCON Guest House Mira Road room", badge: "Room" as const },
+    ],
     address: "Mira Road East, Thane (details TBC)", // TODO: Confirm exact street address
   },
 ] as const;
@@ -104,21 +86,21 @@ export function VenueSection() {
           </div>
         </Card>
 
-        {/* Right: 4 Separate Accommodation Cards (2 per row: Hotel + Room) */}
+        {/* Right: 2 Accommodation Cards with Image Sliders */}
         <div className="flex min-w-0 flex-col lg:col-span-7">
           <h3 className="mb-4 flex items-center gap-2.5 font-display text-xl font-bold text-[#2664a8] sm:text-2xl">
             <BedDouble className="h-5 w-5 shrink-0 text-[#f58634]" aria-hidden="true" />
             Nearby Accommodation
           </h3>
-          <ul className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
-            {nearbyHotels.map(({ id, name, badge, image, alt, tariff, address }, index) => {
-              const linkedHotel = venue.accommodation[Math.floor(index / 2)];
+          <ul className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+            {nearbyHotels.map(({ id, name, slides, address }, index) => {
+              const linkedHotel = venue.accommodation[index];
               return (
                 <li key={id} className="min-w-0">
-                  <Card className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 border-t-2 border-t-[#f58634] bg-[#FAF4ED] shadow-none">
-                    <AccommodationImage src={image} alt={alt} badge={badge} />
+                  <Card className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 border-t-2 border-t-[#f58634] bg-[#FAF4ED] shadow-none">
+                    <AccommodationSlider slides={slides} />
 
-                    <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <h4 className="border-b border-slate-200/80 pb-2.5 font-display text-lg font-bold leading-snug text-[#2664a8]">
                         {clientFeatures.showHotelLinks && linkedHotel?.contactHref ? (
                           <a href={linkedHotel.contactHref} className="underline underline-offset-4 hover:text-[#f58634]">
@@ -129,12 +111,8 @@ export function VenueSection() {
                         )}
                       </h4>
 
-                      {/* TODO: Confirm final tariffs and addresses */}
-                      <dl className="space-y-1.5 pt-2.5 font-sans text-xs leading-5 text-slate-700">
-                        <div>
-                          <dt className="inline font-semibold text-[#172D65]">Tariff:</dt>{" "}
-                          <dd className="inline">{tariff}</dd>
-                        </div>
+                      {/* TODO: Confirm final address */}
+                      <dl className="pt-2.5 font-sans text-xs leading-5 text-slate-700">
                         <div>
                           <dt className="inline font-semibold text-[#172D65]">Address:</dt>{" "}
                           <dd className="inline">{address}</dd>

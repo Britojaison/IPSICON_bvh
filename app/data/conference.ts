@@ -121,12 +121,11 @@ export const conference: Conference = {
       height: 827,
     },
     conferenceLogo: { label: "[IPSICON 2027 Logo Placeholder]", dimensions: "480 × 180" },
-    // TODO: Replace temporary banner.jpg with final approved hero banner.
     heroBanner: {
-      label: "IPSICON 2027 Hero Banner",
+      label: "Bhaktivedanta Hospital & Research Institute Hero Banner",
       dimensions: "1920 × 600",
-      src: "/image/banner.jpg",
-      alt: "IPSICON 2027 temporary hero banner",
+      src: "/Banner/Hospital Building Image.jpg.jpeg",
+      alt: "Bhaktivedanta Hospital & Research Institute campus building",
       width: 1920,
       height: 600,
     },

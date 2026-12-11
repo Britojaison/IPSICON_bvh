@@ -6,6 +6,9 @@ import { AssetPlaceholder } from "./AssetPlaceholder";
 import { EnquiryForm } from "./EnquiryForm";
 import { Entrance } from "./Entrance";
 
+// TODO: Set to true after January 23–24, 2027 once approved post-event media is ready.
+const showPostEventGallery = false;
+
 const conferenceGuidance = [
   "Reach out for assistance with individual or institutional conference registration and fee slab queries.",
   "Get information on the Pre-Conference Workshops scheduled for 23 January 2027 (2:00 PM – 5:00 PM).",
@@ -119,8 +122,9 @@ export function ContactSection() {
       </div>
     </section>
 
-    {/* Post-Event Gallery Strip (TODO: activate with approved photos/videos after January 23-24, 2027) */}
-    <section aria-labelledby="gallery-heading" className="w-full border-t border-slate-200 bg-[#FFFFFF] py-16 md:py-20">
+    {/* Post-Event Gallery Strip (hidden before the event; enable via showPostEventGallery) */}
+    {showPostEventGallery && (
+      <section aria-labelledby="gallery-heading" className="w-full border-t border-slate-200 bg-[#FFFFFF] py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           {/* TODO: Replace with approved gallery icon/asset if needed */}
@@ -144,6 +148,7 @@ export function ContactSection() {
         </Entrance>
       </div>
     </section>
+    )}
     </>
   );
 }
