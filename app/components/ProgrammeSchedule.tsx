@@ -1,28 +1,56 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Clock3 } from "lucide-react";
+import { CalendarDays, ChevronDown, Clock3 } from "lucide-react";
 import type { ProgrammeDay, ProgrammeTrack, SessionItem } from "@/app/data/programme";
 import { cn } from "@/app/lib/utils";
 import { Entrance } from "./Entrance";
 import { Tabs } from "./ui/tabs";
 
 function SessionRow({ session, trackLabel }: { session: SessionItem; trackLabel: string }) {
-  const { timeSlot, title, hallOrFormat, speakers, summary } = session;
+  const { timeSlot, title, hallOrFormat, speakers, summary, subTracks } = session;
 
   return (
-    <li className="grid gap-3 bg-white p-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 sm:p-5">
+    <li className="grid gap-3 bg-white p-4 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-4 sm:p-5">
       <p className="flex items-start gap-2 text-sm font-medium leading-snug text-muted">
         <Clock3 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-        {timeSlot}
+        <span>{timeSlot}</span>
       </p>
-      <div>
+      <div className="min-w-0">
         <span className="inline-block rounded-md bg-light-blue px-2 py-1 text-xs leading-snug font-semibold text-primary">
           {trackLabel}
         </span>
-        <h4 className="mt-2 font-sans text-xl font-semibold leading-tight text-[#000000]">{title}</h4>
+        <h4 className="mt-2 font-sans text-lg font-semibold leading-snug text-[#000000] sm:text-xl">{title}</h4>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{hallOrFormat} · {speakers.join(" · ")}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink">{summary}</p>
+        {subTracks && subTracks.length > 0 && (
+          <details className="group mt-3 rounded-xl border border-slate-200 bg-[#F8FAFC]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 font-sans text-xs font-semibold text-[#1d3e8b]">
+              <span>View Track &amp; Session Details ({subTracks.length})</span>
+              <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <ul className="divide-y divide-slate-200/80 border-t border-slate-200/80 px-3.5 py-2">
+              {subTracks.map((sub) => (
+                <li key={`${sub.label}-${sub.title}`} className="py-2.5 text-xs leading-5 text-slate-700">
+                  <p className="font-semibold text-[#172D65]">
+                    <span className="mr-1.5 inline-block rounded bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#2664a8] border border-slate-200">
+                      {sub.label}
+                    </span>
+                    {sub.title}
+                  </p>
+                  {sub.chairOrMeta && (
+                    <p className="mt-1 font-medium text-[#195578]">{sub.chairOrMeta}</p>
+                  )}
+                  <ul className="mt-1 space-y-0.5">
+                    {sub.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
     </li>
   );
@@ -37,14 +65,15 @@ export function ProgrammeSchedule({
 }) {
   const [track, setTrack] = useState<ProgrammeTrack | "all">("all");
   const dayTabs = [
-    ...programmeDays.map(({ id, dayLabel, dateLabel }) => ({ id, label: `${dayLabel} · ${dateLabel}` })),
     { id: "all", label: "All Days" } as const,
+    ...programmeDays.map(({ id, dayLabel, dateLabel }) => ({ id, label: `${dayLabel} · ${dateLabel}` })),
   ];
   const trackOptions = [
     { id: "all", label: "All Tracks" },
     { id: "plenary", label: programmeTracks.plenary },
     { id: "symposia", label: programmeTracks.symposia },
     { id: "workshops", label: programmeTracks.workshops },
+    { id: "general", label: programmeTracks.general },
   ] as const;
 
   return (

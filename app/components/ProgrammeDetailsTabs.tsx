@@ -1,13 +1,15 @@
 "use client";
 
 import { CalendarDays, CheckCircle2, Download, FileText, Mail } from "lucide-react";
-import { conferenceBrochure } from "@/app/data/conferenceBrochure";
+import { conferenceBrochure, formatBrochureFee } from "@/app/data/conferenceBrochure";
+import { programmeDays, programmeTracks } from "@/app/data/programme";
+import { ProgrammeSchedule } from "./ProgrammeSchedule";
 import { Button } from "./ui/button";
 import { Tabs } from "./ui/tabs";
 
 const detailTabs = [
-  { id: "workshops", label: "Workshop Program (2:00 PM – 5:00 PM)" },
   { id: "scientific-program", label: "Scientific Program" },
+  { id: "workshops", label: "Workshop Program" },
   { id: "abstracts", label: "Abstract Guidelines" },
 ] as const;
 
@@ -18,26 +20,7 @@ const workshopObjectives = [
   "Foster hands-on interdisciplinary dialogue across psychology, medicine, and palliative care.",
 ] as const;
 
-const workshopSessions = [
-  {
-    id: "workshop-1",
-    title: "Developing Psycho-Spiritual Interventionists for Clinical Practice: A Competency-Based Approach",
-    facilitator: "Dr. Chinu Agarwal",
-    timing: "23 Jan 2027 · 2:00 PM – 5:00 PM (3 hours)",
-  },
-  {
-    id: "workshop-2",
-    title: "Designing & Evaluating Psycho-Spiritual Interventions: From Theory to Evidence",
-    facilitator: "Ms. Keshav Sharma",
-    timing: "23 Jan 2027 · 2:00 PM – 5:00 PM (3 hours)",
-  },
-  {
-    id: "workshop-3",
-    title: "Research Methodology in Psychosocial & Spiritual Health",
-    facilitator: "Dr. Vijay Kumar Gawali",
-    timing: "23 Jan 2027 · 2:00 PM – 5:00 PM (3 hours)",
-  },
-] as const;
+const workshopSessions = conferenceBrochure.workshops.items;
 
 // TODO: Set finalized Scientific Program PDF path under public/ once published.
 const scientificProgramPdfPath: string | null = null;
@@ -75,19 +58,25 @@ export function ProgrammeDetailsTabs() {
 
               {/* Part 2: 3 Workshop Session Cards */}
               <ul className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3 lg:gap-8">
-                {workshopSessions.map(({ id, title, facilitator, timing }) => (
+                {workshopSessions.map(({ id, title, facilitator, affiliation }) => (
                   <li key={id} className="min-w-0">
                     <div className="flex h-full flex-col rounded-2xl border border-slate-200 border-t-4 border-t-[#235B9E] bg-white p-5 shadow-none sm:p-6 md:p-8">
                       <p className="mb-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#195578] sm:mb-4">
                         <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
-                        {timing}
+                        23rd Jan 2027 · {conferenceBrochure.workshops.time}
                       </p>
-                      <h4 className="mb-4 font-display text-[20px] leading-snug font-bold text-[#2664a8] sm:mb-6 sm:text-[24px] sm:leading-[32px]">
+                      <h4 className="mb-4 font-display text-[20px] leading-snug font-bold text-[#2664a8] sm:mb-5 sm:text-[22px] sm:leading-[30px]">
                         {title}
                       </h4>
-                      <p className="mt-auto border-t border-slate-100 pt-3.5 font-sans text-[15px] leading-6 font-normal text-[#000000] sm:pt-4 sm:text-[16px] sm:leading-[26px]">
-                        <strong className="font-semibold text-[#172D65]">Facilitator:</strong> {facilitator}
-                      </p>
+                      <div className="mt-auto space-y-2 border-t border-slate-100 pt-3.5 font-sans text-sm leading-relaxed text-[#000000] sm:pt-4">
+                        <p>
+                          <strong className="font-semibold text-[#172D65]">Facilitator:</strong> {facilitator}
+                        </p>
+                        <p className="text-xs text-slate-600">{affiliation}</p>
+                        <p className="pt-1 font-sans text-xs font-semibold text-[#195578]">
+                          Indian: {formatBrochureFee(conferenceBrochure.workshops.indianFee)} · International: {formatBrochureFee(conferenceBrochure.workshops.internationalFee)}
+                        </p>
+                      </div>
                     </div>
                   </li>
                 ))}
@@ -98,33 +87,37 @@ export function ProgrammeDetailsTabs() {
 
         if (tabId === "scientific-program") {
           return (
-            <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
-              <div className="max-w-2xl space-y-2">
-                <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
-                  Scientific Program (23–24 January 2027)
-                </h3>
-                <p className="font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
-                  The finalized Scientific Program PDF (covering plenary keynotes, parallel symposia, oral paper presentations, and workshop timings) will be available for download here.
-                </p>
-              </div>
-
-              {/* TODO: Replace scientificProgramPdfPath with the finalized Scientific Program PDF URL */}
-              {scientificProgramPdfPath ? (
-                <Button asChild size="lg" className="bg-[#235B9E] text-white hover:bg-[#235B9E]/90">
-                  <a href={scientificProgramPdfPath} download>
-                    Download Scientific Program PDF <Download aria-hidden="true" />
-                  </a>
-                </Button>
-              ) : (
-                <div className="flex flex-col items-start gap-1.5">
-                  <Button type="button" disabled size="lg" variant="outline">
-                    View / Download Scientific Program PDF <Download aria-hidden="true" />
-                  </Button>
-                  <p className="font-sans text-xs text-[#000000]">
-                    Finalized Scientific Program PDF coming soon (TODO: attach PDF link).
+            <div className="space-y-8 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <div className="max-w-2xl space-y-2">
+                  <h3 className="font-display text-[24px] font-bold leading-[32px] text-[#2664a8]">
+                    Scientific Program (23–24 January 2027)
+                  </h3>
+                  <p className="font-sans text-[16px] font-normal leading-[26px] text-[#000000]">
+                    Explore the full Day 1 (Pre-Conference Workshops) and Day 2 (Main Conference) schedule below, including parallel scientific sessions and oral paper presentations.
                   </p>
                 </div>
-              )}
+
+                {/* TODO: Replace scientificProgramPdfPath with the finalized Scientific Program PDF URL */}
+                {scientificProgramPdfPath ? (
+                  <Button asChild size="lg" className="bg-[#235B9E] text-white shadow-none hover:bg-[#235B9E]/90">
+                    <a href={scientificProgramPdfPath} download>
+                      Download Scientific Program PDF <Download aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : (
+                  <div className="flex flex-col items-start gap-1.5">
+                    <Button type="button" disabled size="lg" variant="outline" className="shadow-none">
+                      View / Download Scientific Program PDF <Download aria-hidden="true" />
+                    </Button>
+                    <p className="font-sans text-xs text-[#000000]">
+                      Finalized Scientific Program PDF coming soon (TODO: attach PDF link).
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <ProgrammeSchedule programmeDays={programmeDays} programmeTracks={programmeTracks} />
             </div>
           );
         }

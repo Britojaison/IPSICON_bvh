@@ -23,26 +23,26 @@ export function RegistrationFeeTabs({
         if (tabId === "workshops") {
           return (
             <div className="grid gap-4 sm:grid-cols-2">
-              <Card className="border-[#E2E8F0] p-5 sm:p-6">
+              <Card className="border-[#E2E8F0] p-5 shadow-none sm:p-6">
                 <p className="font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-                  Indian Delegates
+                  Indian Participants
                 </p>
                 <p className="mt-2 font-sans text-3xl font-bold text-[#172D65]">
                   {formatBrochureFee(conferenceBrochure.workshops.indianFee)}
                 </p>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-[#000000]">
-                  Pre-Conference Workshop registration on 23 January 2027 (2:00 PM – 5:00 PM). Includes applicable taxes and charges.
+                  Pre-Conference Workshop on 23rd January 2027 ({conferenceBrochure.workshops.time}). Includes applicable taxes and charges.
                 </p>
               </Card>
-              <Card className="border-[#E2E8F0] p-5 sm:p-6">
+              <Card className="border-[#E2E8F0] p-5 shadow-none sm:p-6">
                 <p className="font-sans text-xs font-semibold tracking-wider text-[#195578] uppercase">
-                  International Delegates
+                  International Participants
                 </p>
                 <p className="mt-2 font-sans text-3xl font-bold text-[#172D65]">
                   {formatBrochureFee(conferenceBrochure.workshops.internationalFee)}
                 </p>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-[#000000]">
-                  Pre-Conference Workshop registration on 23 January 2027 (2:00 PM – 5:00 PM). Workshop selections are final and non-exchangeable.
+                  Pre-Conference Workshop on 23rd January 2027 ({conferenceBrochure.workshops.time}). Workshop selections are final and non-exchangeable.
                 </p>
               </Card>
             </div>

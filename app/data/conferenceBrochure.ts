@@ -89,13 +89,13 @@ export const conferenceBrochure = {
     "Access, Financing, and Sustainability of Psychosocial and Spiritual Care",
   ],
   workshops: {
-    time: "2 pm–5 pm (3 hours)",
-    indianFee: 2000,
+    time: "2 pm to 5 pm (3 hours)",
+    indianFee: 1000,
     internationalFee: 2400,
     items: [
-      { id: "competency-based-practice", title: "Developing Psycho-Spiritual Interventionists for Clinical Practice: A Competency-Based Approach", facilitator: "Dr. Rekha Wagani", affiliation: "Researcher in Indian Psychology, Health & Wellbeing, Mumbai" },
+      { id: "competency-based-practice", title: "Developing Psycho-Spiritual Interventionists for Clinical Practice: A Competency-Based Approach", facilitator: "Dr. Chinu Agarwal", affiliation: "Founder-Director, Feeling Minds, Agra, India" },
       { id: "theory-to-evidence", title: "Designing & Evaluating Psycho-Spiritual Interventions: From Theory to Evidence", facilitator: "Ms. Keshav Sharma", affiliation: "Director, Psychosocial Counseling, CanSupport, New Delhi" },
-      { id: "research-methodology", title: "Research Methodology in Psychosocial & Spiritual Health", facilitator: "Dr. Vijay Kumar Gawali", affiliation: "Head, Clinical Research & Academics; Medical Superintendent, Centres of Excellence; NABH Assessor for EC & Clinical Trials Accreditation, BVH, Mumbai" },
+      { id: "research-methodology", title: "Research Methodology in Psychosocial & Spiritual Health", facilitator: "Dr. Vijay Kumar Gawali", affiliation: "Head Clinical Research & Academics, Medical Superintendent – Centres of Excellence, NABH Assessor-EC & Clinical Trials Accreditation, Bhaktivedanta Hospital & Research Institute, Mumbai" },
     ],
     notes: [
       "Registration fees are non-refundable once submitted.",
@@ -117,13 +117,12 @@ export const conferenceBrochure = {
     ],
   },
   registration: {
-    feePeriods: ["Early bird · 20 October 2026", "Up to 14 December 2026", "From 15 December 2026"],
+    feePeriods: ["Early Bird (Up to 30th December, 2026)", "From 31st December, 2026"],
     fees: [
-      { id: "students", category: "Research Scholars & Students", amounts: [3000, 4500, 6000] },
-      { id: "professional", category: "Professional Delegate", amounts: [4500, 6000, 8000] },
-      { id: "accompanying", category: "Accompanying Person", amounts: [4000, 4000, 4000] },
-      { id: "invited", category: "Invited Speaker", amounts: [5000, 6500, 8500] },
-      { id: "international", category: "International Delegates", amounts: [9000, 12000, 16000] },
+      { id: "students", category: "Research Scholar & Student", amounts: [1500, 2000] },
+      { id: "professional", category: "Professional Delegate", amounts: [4000, 4500] },
+      { id: "accompanying", category: "Accompanying Person", amounts: [4000, 4000] },
+      { id: "international", category: "International Delegate", amounts: [9000, 12000] },
     ],
     inclusions: [
       "Conference kit with bag, notepad, pen and ID card. Kit bags are unavailable for spot registrations and accompanying persons.",
